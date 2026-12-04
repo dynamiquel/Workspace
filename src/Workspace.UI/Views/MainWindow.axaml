@@ -1,0 +1,96 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="using:Workspace.ViewModels.Shell"
+        xmlns:toasts="using:Workspace.ViewModels.Toasts"
+        xmlns:views="using:Workspace.UI.Views"
+        xmlns:theme="using:Workspace.UI.Themes"
+        x:Class="Workspace.UI.Views.MainWindow"
+        x:DataType="shell:ShellViewModel"
+        Title="{Binding Title}"
+        Icon="avares://Workspace.UI/Assets/workspace.ico"
+        Width="1280" Height="800" MinWidth="800" MinHeight="500"
+        WindowStartupLocation="CenterScreen">
+  <Window.KeyBindings>
+    <KeyBinding Gesture="Ctrl+Shift+E" Command="{Binding ShowActivityCommand}" CommandParameter="{x:Static shell:ShellActivity.Depot}" />
+    <KeyBinding Gesture="Ctrl+Shift+W" Command="{Binding ShowActivityCommand}" CommandParameter="{x:Static shell:ShellActivity.Workspace}" />
+    <KeyBinding Gesture="Ctrl+G" Command="{Binding TopBar.FindChangelistCommand}" />
+    <KeyBinding Gesture="Ctrl+Shift+G" Command="{Binding ShowActivityCommand}" CommandParameter="{x:Static shell:ShellActivity.Pending}" />
+    <KeyBinding Gesture="Ctrl+Shift+H" Command="{Binding ShowActivityCommand}" CommandParameter="{x:Static shell:ShellActivity.Submitted}" />
+    <KeyBinding Gesture="Ctrl+W" Command="{Binding Documents.CloseActiveCommand}" />
+    <KeyBinding Gesture="Ctrl+OemTilde" Command="{Binding ToggleLogPanelCommand}" />
+    <KeyBinding Gesture="Ctrl+OemComma" Command="{Binding TopBar.OpenSettingsCommand}" />
+    <KeyBinding Gesture="F1" Command="{Binding TopBar.ShowKeyboardShortcutsCommand}" />
+    <KeyBinding Gesture="F5" Command="{Binding RefreshCommand}" />
+  </Window.KeyBindings>
+
+  <Panel>
+    <Grid RowDefinitions="Auto,*,Auto">
+      <views:TopBar DataContext="{Binding TopBar}" />
+
+      <Grid x:Name="Body" Grid.Row="1" ColumnDefinitions="Auto,300,Auto,*">
+        <views:ActivityBar />
+
+        <Border Grid.Column="1" Background="{DynamicResource Workspace.Surface.SideBar}" IsVisible="{Binding !SidePanelCollapsed}">
+          <Panel>
+            <ContentControl Content="{Binding Explorer}" IsVisible="{Binding IsExplorerActive}" />
+            <ContentControl Content="{Binding PendingPanel}" IsVisible="{Binding IsPendingActive}" />
+            <ContentControl Content="{Binding SubmittedPanel}" IsVisible="{Binding IsSubmittedActive}" />
+          </Panel>
+        </Border>
+        <GridSplitter Grid.Column="2" Width="4" ResizeDirection="Columns" IsVisible="{Binding !SidePanelCollapsed}" />
+
+        <Grid x:Name="EditorArea" Grid.Column="3" RowDefinitions="Auto,*,Auto,200">
+          <Border Classes="banner" Classes.error="{Binding Session.IsFailed}" IsVisible="{Binding Session.ShowBanner}">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+              <Panel VerticalAlignment="Center">
+                <TextBlock Classes="icon statusError" Text="{x:Static theme:Codicons.Error}" IsVisible="{Binding Session.IsFailed}" />
+                <TextBlock Classes="icon statusInfo" Text="{x:Static theme:Codicons.Loading}" IsVisible="{Binding Session.IsConnecting}" />
+                <TextBlock Classes="icon statusInfo" Text="{x:Static theme:Codicons.Info}" IsVisible="{Binding Session.IsDisconnected}" />
+              </Panel>
+              <SelectableTextBlock Grid.Column="1" Text="{Binding Session.Message}" TextWrapping="Wrap" VerticalAlignment="Center" />
+              <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" IsVisible="{Binding !Session.IsConnecting}">
+                <Button Content="Retry" Command="{Binding Session.RetryCommand}" IsVisible="{Binding Session.IsFailed}" />
+                <Button Content="Connection..." Command="{Binding Session.ChangeConnectionCommand}" />
+              </StackPanel>
+            </Grid>
+          </Border>
+
+          <views:DocumentTabs Grid.Row="1" DataContext="{Binding Documents}" />
+          <GridSplitter Grid.Row="2" Height="4" ResizeDirection="Rows" IsVisible="{Binding LogPanelVisible}" />
+          <views:LogPanel Grid.Row="3" IsVisible="{Binding LogPanelVisible}" />
+        </Grid>
+      </Grid>
+
+      <views:StatusBar Grid.Row="2" DataContext="{Binding StatusBar}" />
+    </Grid>
+
+    <ItemsControl x:DataType="toasts:ToastsViewModel" DataContext="{Binding Toasts}" ItemsSource="{Binding Items}"
+                  HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,16,40" Width="360">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Spacing="8" />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="toasts:ToastViewModel">
+          <Border Classes="toast">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+              <Panel VerticalAlignment="Top">
+                <TextBlock Classes="icon statusInfo" Text="{x:Static theme:Codicons.Info}" IsVisible="{Binding IsInfo}" />
+                <TextBlock Classes="icon statusSuccess" Text="{x:Static theme:Codicons.Check}" IsVisible="{Binding IsSuccess}" />
+                <TextBlock Classes="icon statusWarning" Text="{x:Static theme:Codicons.Warning}" IsVisible="{Binding IsWarning}" />
+                <TextBlock Classes="icon statusError" Text="{x:Static theme:Codicons.Error}" IsVisible="{Binding IsError}" />
+              </Panel>
+              <TextBlock Grid.Column="1" Text="{Binding Message}" TextWrapping="Wrap" VerticalAlignment="Center" />
+              <Button Grid.Column="2" Classes="icon tabClose" VerticalAlignment="Top" ToolTip.Tip="Dismiss"
+                      Command="{Binding $parent[ItemsControl].((toasts:ToastsViewModel)DataContext).DismissCommand}"
+                      CommandParameter="{Binding}">
+                <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Close}" />
+              </Button>
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </Panel>
+</Window>

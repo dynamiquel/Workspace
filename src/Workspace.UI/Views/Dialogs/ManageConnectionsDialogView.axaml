@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Workspace.ViewModels.TopBar"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.Dialogs.ManageConnectionsDialogView"
+             x:DataType="vm:ManageConnectionsDialogViewModel">
+  <StackPanel Spacing="12" Width="460">
+    <TextBlock Classes="muted" Text="No saved connections." IsVisible="{Binding IsEmpty}" />
+    <ScrollViewer MaxHeight="360" HorizontalScrollBarVisibility="Disabled">
+      <ItemsControl ItemsSource="{Binding Connections}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Spacing="8" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:SavedConnectionViewModel">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+              <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Server}" />
+              <StackPanel Grid.Column="1">
+                <TextBlock Text="{Binding Label}" Classes.current="{Binding IsCurrent}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Classes="caption" Text="{Binding Detail}" />
+              </StackPanel>
+              <Button Grid.Column="2" Classes="icon" IsEnabled="{Binding CanRemove}" ToolTip.Tip="{Binding RemoveToolTip}"
+                      ToolTip.ShowOnDisabled="True"
+                      Command="{Binding $parent[ItemsControl].((vm:ManageConnectionsDialogViewModel)DataContext).RemoveCommand}"
+                      CommandParameter="{Binding}">
+                <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Trash}" />
+              </Button>
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+    <SelectableTextBlock Classes="statusError" Text="{Binding Error}" TextWrapping="Wrap"
+                         IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <StackPanel Classes="dialogButtons">
+      <Button Content="Done" Command="{Binding DoneCommand}" IsDefault="True" IsCancel="True"
+              Classes="Primary" Theme="{DynamicResource SolidButton}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

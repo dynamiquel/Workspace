@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:docs="using:Workspace.ViewModels.Documents"
+             xmlns:controls="using:Workspace.UI.Views.Controls"
+             x:Class="Workspace.UI.Views.FolderHistoryDocumentView"
+             x:DataType="docs:FolderHistoryDocumentViewModel">
+  <UserControl.Resources>
+    <DataTemplate x:Key="FolderHistoryHeader" x:DataType="docs:HistoryTableViewModel">
+      <Grid ColumnSpacing="14">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryChange" />
+          <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryDate" />
+          <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryUser" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Classes="historyColumn" Text="CL" />
+        <TextBlock Grid.Column="1" Classes="historyColumn" Text="Date" />
+        <TextBlock Grid.Column="2" Classes="historyColumn" Text="User" />
+        <TextBlock Grid.Column="3" Classes="historyColumn" Text="Description" />
+      </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="FolderHistoryRow" x:DataType="docs:HistoryRow">
+      <Grid ColumnSpacing="14">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryChange" />
+          <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryDate" />
+          <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryUser" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Classes="mono" Text="{Binding ChangeText}" />
+        <TextBlock Grid.Column="1" Classes="mono" Text="{Binding DateText}" />
+        <TextBlock Grid.Column="2" Text="{Binding UserText}" TextTrimming="CharacterEllipsis" />
+        <TextBlock Grid.Column="3" Text="{Binding DescriptionText}" TextTrimming="CharacterEllipsis"
+                   ToolTip.Tip="{Binding Description}" />
+      </Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <controls:HistoryTable DataContext="{Binding History}"
+                         HeaderTemplate="{StaticResource FolderHistoryHeader}"
+                         RowTemplate="{StaticResource FolderHistoryRow}" />
+</UserControl>

@@ -1,0 +1,5 @@
+command: p4 -p localhost:45471 -u tester -c tester-dev print -q -o /tmp/WorkspaceTests/4e9c698e4a41/print/print_bom //demo/Dev/Docs/bom.txt#head
+exit: 0
+stderr:
+printed file bytes (escaped):
+\xEF\xBB\xBFbom file\n

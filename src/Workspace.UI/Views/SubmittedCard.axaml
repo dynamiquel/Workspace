@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sub="using:Workspace.ViewModels.Submitted"
+             xmlns:ext="using:Workspace.ViewModels.Extensions"
+             xmlns:conv="using:Workspace.UI.Converters"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.SubmittedCard"
+             x:DataType="sub:SubmittedCardViewModel">
+  <UserControl.Resources>
+    <conv:BadgeColorConverter x:Key="BadgeColor" />
+  </UserControl.Resources>
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="2">
+    <TextBlock Classes="mono cardNumberText" Text="{Binding NumberText}" />
+
+    <TextBlock Grid.Row="1" Text="{Binding Description}" TextWrapping="Wrap" MaxLines="2"
+               TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding ToolTip}" />
+
+    <TextBlock Grid.Row="2" Classes="caption" Text="{Binding UserLine}" />
+
+    <ItemsControl Grid.Row="3" ItemsSource="{Binding Badges}" IsVisible="{Binding HasBadges}" Margin="0,2,0,0">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Horizontal" Spacing="4" />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="ext:BadgeViewModel">
+          <Button Classes="badgeButton" Background="{Binding Color, Converter={StaticResource BadgeColor}}"
+                  Command="{Binding OpenCommand}" ToolTip.Tip="{Binding Url}">
+            <TextBlock Classes="badgeText" Text="{Binding Text}" Foreground="{DynamicResource SemiColorText0}" />
+          </Button>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </Grid>
+</UserControl>

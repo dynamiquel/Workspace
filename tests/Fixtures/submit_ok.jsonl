@@ -1,0 +1,7 @@
+{"change":"11","locked":"5"}
+{"action":"edit","depotFile":"//demo/Dev/Docs/bom.txt","rev":"2"}
+{"action":"add","depotFile":"//demo/Dev/Docs/new.txt","rev":"1"}
+{"action":"delete","depotFile":"//demo/Dev/Docs/odd%40name%231.txt","rev":"2"}
+{"action":"move/add","depotFile":"//demo/Dev/Docs/utf16-moved.txt","rev":"1"}
+{"action":"move/delete","depotFile":"//demo/Dev/Docs/utf16.txt","rev":"2"}
+{"submittedChange":"11"}

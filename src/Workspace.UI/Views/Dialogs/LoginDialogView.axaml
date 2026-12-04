@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Workspace.ViewModels.Dialogs"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.Dialogs.LoginDialogView"
+             x:DataType="vm:LoginDialogViewModel">
+  <StackPanel Spacing="12" Width="380">
+    <TextBlock Text="{Binding Message}" TextWrapping="Wrap" />
+    <TextBox x:Name="Password" Text="{Binding Password}" PasswordChar="&#x2022;" PlaceholderText="Password" />
+    <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasError}">
+      <TextBlock Classes="icon statusError" Text="{x:Static theme:Codicons.Error}" />
+      <TextBlock Classes="statusError" Text="{Binding Error}" TextWrapping="Wrap" MaxWidth="340" />
+    </StackPanel>
+    <StackPanel Classes="dialogButtons">
+      <Button Content="Cancel" Command="{Binding CancelCommand}" IsCancel="True" />
+      <Button Content="Log in" Command="{Binding LogInCommand}" IsDefault="True"
+              Classes="Primary" Theme="{DynamicResource SolidButton}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

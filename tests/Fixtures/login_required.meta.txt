@@ -1,0 +1,3 @@
+command: p4 -p localhost:45471 -u other -c other-dev -ztag -Mj changes -m1
+exit: 1
+stderr:

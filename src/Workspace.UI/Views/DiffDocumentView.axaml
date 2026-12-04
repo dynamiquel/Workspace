@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:docs="using:Workspace.ViewModels.Documents"
+             xmlns:controls="using:Workspace.UI.Views.Controls"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.DiffDocumentView"
+             x:DataType="docs:DiffDocumentViewModel">
+  <Grid RowDefinitions="Auto,*">
+    <Border Classes="documentToolbar">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock Classes="title" Text="{Binding Title}" VerticalAlignment="Center" />
+          <TextBlock Classes="icon spin" Text="{x:Static theme:Codicons.Loading}" IsVisible="{Binding IsLoading}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2">
+          <Button Classes="icon" Command="{Binding RevertFileCommand}" ToolTip.Tip="Revert file"
+                  IsVisible="{Binding CanRevertFile}">
+            <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Discard}" />
+          </Button>
+          <Button Classes="icon" Command="{Binding OpenInDiffToolCommand}" ToolTip.Tip="Open in diff tool"
+                  IsVisible="{Binding HasDiffTool}">
+            <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Diff}" />
+          </Button>
+          <Button Classes="icon" Command="{Binding OpenInEditorCommand}" ToolTip.Tip="Open in editor"
+                  IsVisible="{Binding HasLocalPath}">
+            <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Edit}" />
+          </Button>
+          <Button Classes="icon" Command="{Binding CopyDepotPathCommand}" ToolTip.Tip="Copy depot path"
+                  IsVisible="{Binding HasDepotPath}">
+            <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Copy}" />
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Panel Grid.Row="1" IsVisible="{Binding !IsBinary}">
+      <controls:DiffView DataContext="{Binding Diff}" />
+    </Panel>
+
+    <Border Grid.Row="1" Classes="placeholderPanel" IsVisible="{Binding IsBinary}">
+      <StackPanel Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520">
+        <TextBlock Classes="icon activityIcon muted" Text="{x:Static theme:Codicons.Diff}" />
+        <SelectableTextBlock Text="{Binding BinarySummary}" TextWrapping="Wrap" TextAlignment="Center" />
+      </StackPanel>
+    </Border>
+
+    <Border Grid.RowSpan="2" Classes="contentError" IsVisible="{Binding HasError}">
+      <StackPanel Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520">
+        <TextBlock Classes="icon statusError dialogIcon" Text="{x:Static theme:Codicons.Error}" />
+        <SelectableTextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" TextAlignment="Center" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

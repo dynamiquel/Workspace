@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Workspace.ViewModels.Dialogs"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.Dialogs.TrustDialogView"
+             x:DataType="vm:TrustDialogViewModel">
+  <StackPanel Spacing="12" Width="520">
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+      <TextBlock Classes="icon dialogIcon warning" Text="{x:Static theme:Codicons.Warning}" VerticalAlignment="Top" />
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Classes="title" Text="{Binding Port}" />
+        <TextBlock Text="Perforce has not seen this server's key before. Check the fingerprint with your administrator before trusting it."
+                   TextWrapping="Wrap" IsVisible="{Binding !IsKeyChanged}" />
+        <TextBlock Classes="statusError" TextWrapping="Wrap" IsVisible="{Binding IsKeyChanged}"
+                   Text="The server's key has changed since you last trusted it. This can mean someone is intercepting the connection." />
+      </StackPanel>
+    </Grid>
+    <TextBlock Classes="caption" Text="Fingerprint" />
+    <SelectableTextBlock Classes="mono" Text="{Binding Fingerprint}" TextWrapping="Wrap" />
+    <Expander Header="Server message">
+      <SelectableTextBlock Classes="mono" Text="{Binding ServerMessage}" TextWrapping="Wrap" />
+    </Expander>
+    <StackPanel Classes="dialogButtons">
+      <Button Content="Cancel" Command="{Binding CancelCommand}" IsCancel="True" IsDefault="True" />
+      <Button Content="{Binding TrustText}" Command="{Binding TrustCommand}"
+              Classes="Primary" Classes.Danger="{Binding IsKeyChanged}" Theme="{DynamicResource SolidButton}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

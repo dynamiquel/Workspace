@@ -1,0 +1,4 @@
+command: p4 -p localhost:45471 -u other -c other-dev changes -m1
+exit: 1
+stderr:
+Perforce password (P4PASSWD) invalid or unset.

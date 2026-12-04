@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Workspace.ViewModels.Dialogs"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.Dialogs.MessageDialogView"
+             x:DataType="vm:MessageDialogViewModel">
+  <StackPanel Spacing="16">
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+      <TextBlock Classes="icon dialogIcon error" Text="{x:Static theme:Codicons.Error}" VerticalAlignment="Top"
+                 IsVisible="{Binding IsError}" />
+      <TextBlock Classes="icon dialogIcon warning" Text="{x:Static theme:Codicons.Warning}" VerticalAlignment="Top"
+                 IsVisible="{Binding IsDestructive}" />
+      <SelectableTextBlock Grid.Column="1" Text="{Binding Message}" TextWrapping="Wrap" MaxWidth="520" />
+    </Grid>
+    <StackPanel Classes="dialogButtons">
+      <Button Content="{Binding CancelText}" Command="{Binding CancelCommand}" IsCancel="True" IsVisible="{Binding HasCancel}" />
+      <Button Content="{Binding ConfirmText}" Command="{Binding ConfirmCommand}" IsDefault="True"
+              Classes="Primary" Classes.Danger="{Binding IsDestructive}" Theme="{DynamicResource SolidButton}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

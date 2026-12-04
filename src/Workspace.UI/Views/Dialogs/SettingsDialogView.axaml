@@ -1,0 +1,82 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Workspace.ViewModels.Dialogs"
+             x:Class="Workspace.UI.Views.Dialogs.SettingsDialogView"
+             x:DataType="vm:SettingsDialogViewModel">
+  <StackPanel Spacing="12" Width="600">
+    <TextBlock Text="{Binding Title}" Classes="header" />
+
+    <ScrollViewer MaxHeight="480" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="panelTitle" Text="PERFORCE" />
+
+        <Grid ColumnDefinitions="180,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="8">
+          <TextBlock Text="p4 executable" VerticalAlignment="Center" />
+          <Grid Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="6">
+            <TextBox Text="{Binding P4Path}" Classes="mono" PlaceholderText="p4" />
+            <Button Grid.Column="1" Content="Test" Command="{Binding TestCommand}" />
+          </Grid>
+
+          <TextBlock Grid.Row="1" Text="Environment" VerticalAlignment="Top" ToolTip.Tip="One NAME=value per line; a bare NAME removes it" />
+          <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding EnvironmentText}" Classes="mono"
+                   AcceptsReturn="True" TextWrapping="NoWrap" MinHeight="62" MaxHeight="120"
+                   PlaceholderText="NAME=value" />
+
+          <TextBlock Grid.Row="2" Text="Editor command" VerticalAlignment="Center" />
+          <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding EditorCommand}" Classes="mono"
+                   PlaceholderText="code -g &quot;{file}:{line}&quot;" />
+
+          <TextBlock Grid.Row="3" Text="Diff / merge tool" VerticalAlignment="Center" />
+          <Grid Grid.Row="3" Grid.Column="1" ColumnDefinitions="*,*" ColumnSpacing="6">
+            <TextBox Text="{Binding DiffToolCommand}" Classes="mono" PlaceholderText="Diff tool (blank = built-in)"
+                     ToolTip.Tip="Placeholders: {left} {right}" />
+            <TextBox Grid.Column="1" Text="{Binding MergeToolCommand}" Classes="mono" PlaceholderText="Merge tool (blank = built-in)"
+                     ToolTip.Tip="Placeholders: {base} {theirs} {yours} {merged}" />
+          </Grid>
+        </Grid>
+
+        <TextBlock Classes="panelTitle" Text="REFRESH AND SERVER LOAD" />
+        <Grid ColumnDefinitions="180,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="8">
+          <TextBlock Text="Pending refresh (s)" VerticalAlignment="Center" />
+          <TextBox Grid.Column="1" Text="{Binding PendingRefreshSeconds}" />
+
+          <TextBlock Grid.Row="1" Text="Unfocused refresh (s)" VerticalAlignment="Center" />
+          <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding UnfocusedRefreshSeconds}" />
+
+          <TextBlock Grid.Row="2" Text="Sync parallel threads" VerticalAlignment="Center" />
+          <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding SyncParallelThreads}" />
+
+          <TextBlock Grid.Row="3" Text="Concurrent p4 commands" VerticalAlignment="Center" />
+          <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding MaxConcurrentCommands}" />
+
+          <TextBlock Grid.Row="4" Text="p4 commands / second" VerticalAlignment="Center" />
+          <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding MaxCommandsPerSecond}" />
+        </Grid>
+
+        <TextBlock Classes="panelTitle" Text="APPEARANCE" />
+        <Grid ColumnDefinitions="180,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="8">
+          <TextBlock Text="Theme" VerticalAlignment="Center" />
+          <ComboBox Grid.Column="1" ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" />
+
+          <TextBlock Grid.Row="1" Text="Code font" VerticalAlignment="Center" />
+          <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding CodeFontFamily}" PlaceholderText="JetBrains Mono" />
+
+          <TextBlock Grid.Row="2" Text="Code font size" VerticalAlignment="Center" />
+          <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding CodeFontSize}" />
+        </Grid>
+
+        <SelectableTextBlock Classes="statusSuccess" Text="{Binding VersionText}"
+                             IsVisible="{Binding VersionText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <SelectableTextBlock Classes="statusError" Text="{Binding Error}" TextWrapping="Wrap"
+                             IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+    </ScrollViewer>
+
+    <StackPanel Classes="dialogButtons">
+      <TextBlock Classes="muted" IsVisible="{Binding IsBusy}" VerticalAlignment="Center" Text="Working..." />
+      <Button Content="Cancel" Command="{Binding CancelCommand}" IsCancel="True" />
+      <Button Content="Save" Command="{Binding SaveCommand}" Classes="Primary"
+              Theme="{DynamicResource SolidButton}" IsDefault="True" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

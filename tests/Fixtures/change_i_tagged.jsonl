@@ -1,0 +1,9 @@
+{"code0":822153261,"code1":822353219,"data":"Error in change specification.\nMissing required field 'Change'.\n","fmt0":"Missing required field '%field%'.","fmt1":"Error in %domain% specification.","generic":4,"severity":3,"severityformat":"error"}
+Change:	new
+Client:	tester-dev
+User:	tester
+Status:	new
+Description:
+	Tagged capture
+	
+	Second paragraph

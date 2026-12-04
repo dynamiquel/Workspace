@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shell="using:Workspace.ViewModels.Shell"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.ActivityBar"
+             x:DataType="shell:ShellViewModel">
+  <Border Background="{DynamicResource Workspace.Surface.ActivityBar}"
+          BorderBrush="{DynamicResource Workspace.Border.Subtle}" BorderThickness="0,0,1,0">
+    <DockPanel>
+      <StackPanel Classes="activityBar" DockPanel.Dock="Bottom">
+        <Button Classes="icon activity" Classes.selected="{Binding LogPanelVisible}"
+                Command="{Binding ToggleLogPanelCommand}" ToolTip.Tip="Log (Ctrl+`)">
+          <TextBlock Classes="icon activityIcon" Text="{x:Static theme:Codicons.Output}" />
+        </Button>
+      </StackPanel>
+      <StackPanel Classes="activityBar">
+        <Button Classes="icon activity" Classes.selected="{Binding IsDepotActive}"
+                Command="{Binding SelectActivityCommand}" CommandParameter="{x:Static shell:ShellActivity.Depot}"
+                ToolTip.Tip="Depot (Ctrl+Shift+E)">
+          <TextBlock Classes="icon activityIcon" Text="{x:Static theme:Codicons.Repo}" />
+        </Button>
+        <Button Classes="icon activity" Classes.selected="{Binding IsWorkspaceActive}"
+                Command="{Binding SelectActivityCommand}" CommandParameter="{x:Static shell:ShellActivity.Workspace}"
+                ToolTip.Tip="Workspace (Ctrl+Shift+W)">
+          <TextBlock Classes="icon activityIcon" Text="{x:Static theme:Codicons.Files}" />
+        </Button>
+        <Button Classes="icon activity" Classes.selected="{Binding IsPendingActive}"
+                Command="{Binding SelectActivityCommand}" CommandParameter="{x:Static shell:ShellActivity.Pending}"
+                ToolTip.Tip="Pending changes (Ctrl+Shift+G)">
+          <TextBlock Classes="icon activityIcon" Text="{x:Static theme:Codicons.SourceControl}" />
+        </Button>
+        <Button Classes="icon activity" Classes.selected="{Binding IsSubmittedActive}"
+                Command="{Binding SelectActivityCommand}" CommandParameter="{x:Static shell:ShellActivity.Submitted}"
+                ToolTip.Tip="Submitted changes (Ctrl+Shift+H)">
+          <TextBlock Classes="icon activityIcon" Text="{x:Static theme:Codicons.History}" />
+        </Button>
+      </StackPanel>
+    </DockPanel>
+  </Border>
+</UserControl>

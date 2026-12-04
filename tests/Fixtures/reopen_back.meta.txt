@@ -1,0 +1,3 @@
+command: p4 -p localhost:45471 -u tester -c tester-dev -ztag -Mj reopen -c 11 //demo/Dev/Docs/new.txt
+exit: 0
+stderr:

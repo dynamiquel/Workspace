@@ -1,0 +1,3 @@
+command: p4 -p localhost:45471 -u tester -c tester-dev -ztag -Mj changes -s pending -l -c tester-dev
+exit: 0
+stderr:

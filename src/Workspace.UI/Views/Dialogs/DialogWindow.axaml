@@ -1,0 +1,11 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Workspace.UI.Views.Dialogs.DialogWindow"
+        SizeToContent="WidthAndHeight"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        MinWidth="360"
+        MaxWidth="640">
+  <ContentControl x:Name="Host" Margin="20" />
+</Window>

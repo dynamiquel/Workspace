@@ -1,0 +1,4 @@
+command: p4 -p localhost:45471 -u tester -c tester-dev fstat //demo/Dev/nope.txt
+exit: 0
+stderr:
+//demo/Dev/nope.txt - no such file(s).

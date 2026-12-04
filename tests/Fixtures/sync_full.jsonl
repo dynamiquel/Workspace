@@ -1,0 +1,10 @@
+{"action":"added","change":"11","clientFile":"/tmp/WorkspaceTests/4e9c698e4a41/ws-sync/Bin/data.bin","depotFile":"//demo/Dev/Bin/data.bin","fileSize":"10","rev":"1","totalFileCount":"10","totalFileSize":"130"}
+{"action":"added","clientFile":"/tmp/WorkspaceTests/4e9c698e4a41/ws-sync/Docs/bom.txt","depotFile":"//demo/Dev/Docs/bom.txt","fileSize":"16","rev":"2"}
+{"action":"added","clientFile":"/tmp/WorkspaceTests/4e9c698e4a41/ws-sync/Docs/crlf.txt","depotFile":"//demo/Dev/Docs/crlf.txt","fileSize":"20","rev":"1"}
+{"action":"added","clientFile":"/tmp/WorkspaceTests/4e9c698e4a41/ws-sync/Docs/new.txt","depotFile":"//demo/Dev/Docs/new.txt","fileSize":"9","rev":"1"}
+{"action":"added","clientFile":"/tmp/WorkspaceTests/4e9c698e4a41/ws-sync/Docs/readme.txt","depotFile":"//demo/Dev/Docs/readme.txt","fileSize":"10","rev":"2"}
+{"action":"added","clientFile":"/tmp/WorkspaceTests/4e9c698e4a41/ws-sync/Docs/utf16-moved.txt","depotFile":"//demo/Dev/Docs/utf16-moved.txt","fileSize":"11","rev":"1"}
+{"action":"added","clientFile":"/tmp/WorkspaceTests/4e9c698e4a41/ws-sync/Shared/lib.txt","depotFile":"//demo/Main/Shared/lib.txt","fileSize":"11","rev":"1"}
+{"action":"added","clientFile":"/tmp/WorkspaceTests/4e9c698e4a41/ws-sync/Source/A.cpp","depotFile":"//demo/Dev/Source/A.cpp","fileSize":"11","rev":"3"}
+{"action":"added","clientFile":"/tmp/WorkspaceTests/4e9c698e4a41/ws-sync/Source/B.h","depotFile":"//demo/Dev/Source/B.h","fileSize":"13","rev":"1"}
+{"action":"added","clientFile":"/tmp/WorkspaceTests/4e9c698e4a41/ws-sync/Source/Sub/C.cs","depotFile":"//demo/Dev/Source/Sub/C.cs","fileSize":"19","rev":"2"}

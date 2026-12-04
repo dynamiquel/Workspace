@@ -1,0 +1,5 @@
+{"action":"edit","change":"11","client":"tester-dev","clientFile":"//tester-dev/Docs/bom.txt","depotFile":"//demo/Dev/Docs/bom.txt","haveRev":"1","rev":"1","type":"utf8","user":"tester"}
+{"action":"add","change":"11","client":"tester-dev","clientFile":"//tester-dev/Docs/new.txt","depotFile":"//demo/Dev/Docs/new.txt","haveRev":"none","rev":"1","type":"text","user":"tester"}
+{"action":"delete","change":"11","client":"tester-dev","clientFile":"//tester-dev/Docs/odd%40name%231.txt","depotFile":"//demo/Dev/Docs/odd%40name%231.txt","haveRev":"1","rev":"1","type":"text","user":"tester"}
+{"action":"move/add","change":"11","client":"tester-dev","clientFile":"//tester-dev/Docs/utf16-moved.txt","depotFile":"//demo/Dev/Docs/utf16-moved.txt","haveRev":"1","movedFile":"//demo/Dev/Docs/utf16.txt","rev":"1","type":"utf16","user":"tester"}
+{"action":"move/delete","change":"11","client":"tester-dev","clientFile":"//tester-dev/Docs/utf16.txt","depotFile":"//demo/Dev/Docs/utf16.txt","haveRev":"1","movedFile":"//demo/Dev/Docs/utf16-moved.txt","rev":"1","type":"utf16","user":"tester"}

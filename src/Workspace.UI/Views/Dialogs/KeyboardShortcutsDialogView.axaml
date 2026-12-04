@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Workspace.ViewModels.Dialogs"
+             x:Class="Workspace.UI.Views.Dialogs.KeyboardShortcutsDialogView"
+             x:DataType="vm:KeyboardShortcutsDialogViewModel">
+  <StackPanel Spacing="12" Width="580">
+    <TextBlock Text="{Binding Title}" Classes="header" />
+    <TextBlock Classes="muted" Text="Every action is reachable with Tab and Enter or Space. These shortcuts are the fastest path." TextWrapping="Wrap" />
+    <ListBox ItemsSource="{Binding Shortcuts}" MaxHeight="460" Classes="historyTable">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:ShortcutRow">
+          <Grid ColumnDefinitions="170,*,150" ColumnSpacing="12">
+            <TextBlock Text="{Binding Keys}" Classes="mono" />
+            <TextBlock Grid.Column="1" Text="{Binding Action}" TextWrapping="Wrap" />
+            <TextBlock Grid.Column="2" Text="{Binding Context}" Classes="caption" VerticalAlignment="Center" />
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <StackPanel Classes="dialogButtons">
+      <Button Content="Close" Command="{Binding CloseDialogCommand}" IsDefault="True" IsCancel="True" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

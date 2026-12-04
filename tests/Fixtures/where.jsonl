@@ -1,0 +1,4 @@
+{"clientFile":"//tester-dev/Source/A.cpp","depotFile":"//demo/Dev/Source/A.cpp","path":"/tmp/WorkspaceTests/4e9c698e4a41/ws-dev/Source/A.cpp"}
+{"clientFile":"//tester-dev/Intermediate/x.obj","depotFile":"//demo/Dev/Intermediate/x.obj","path":"/tmp/WorkspaceTests/4e9c698e4a41/ws-dev/Intermediate/x.obj","unmap":""}
+{"clientFile":"//tester-dev/Shared/lib.txt","depotFile":"//demo/Dev/Shared/lib.txt","path":"/tmp/WorkspaceTests/4e9c698e4a41/ws-dev/Shared/lib.txt","unmap":""}
+{"clientFile":"//tester-dev/Shared/lib.txt","depotFile":"//demo/Main/Shared/lib.txt","path":"/tmp/WorkspaceTests/4e9c698e4a41/ws-dev/Shared/lib.txt"}

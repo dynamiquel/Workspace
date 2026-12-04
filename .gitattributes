@@ -1,0 +1,5 @@
+# Shell scripts run by /bin/sh break on CRLF.
+examples/echo-extension/echo-args text eol=lf
+examples/submit-override-extension/submit-echo text eol=lf
+
+publish.sh text eol=lf

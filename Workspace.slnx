@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Workspace.Core/Workspace.Core.csproj" />
+    <Project Path="src/Workspace.ViewModels/Workspace.ViewModels.csproj" />
+    <Project Path="src/Workspace.UI/Workspace.UI.csproj" />
+    <Project Path="src/Workspace.Desktop/Workspace.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Workspace.Core.Tests/Workspace.Core.Tests.csproj" />
+    <Project Path="tests/Workspace.TestServer/Workspace.TestServer.csproj" />
+    <Project Path="tests/Workspace.UI.Tests/Workspace.UI.Tests.csproj" />
+    <Project Path="tests/Workspace.ViewModels.Tests/Workspace.ViewModels.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Workspace.CaptureFixtures/Workspace.CaptureFixtures.csproj" />
+    <Project Path="tools/Workspace.SeedLargeDepot/Workspace.SeedLargeDepot.csproj" />
+  </Folder>
+</Solution>

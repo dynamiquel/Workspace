@@ -1,0 +1,3 @@
+{"action":"edit","change":"default","clientFile":"/tmp/WorkspaceTests/4e9c698e4a41/ws-dev/Docs/readme.txt","depotFile":"//demo/Dev/Docs/readme.txt","haveRev":"2","headAction":"edit","headChange":"8","headRev":"2","headType":"text","type":"text","unresolved":""}
+{"action":"edit","change":"9","clientFile":"/tmp/WorkspaceTests/4e9c698e4a41/ws-dev/Source/A.cpp","depotFile":"//demo/Dev/Source/A.cpp","haveRev":"3","headAction":"edit","headChange":"6","headRev":"3","headType":"text","type":"text"}
+{"action":"edit","change":"9","clientFile":"/tmp/WorkspaceTests/4e9c698e4a41/ws-dev/Source/B.h","depotFile":"//demo/Dev/Source/B.h","haveRev":"1","headAction":"add","headChange":"4","headRev":"1","headType":"text","otherOpen":"1","type":"text"}

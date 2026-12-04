@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Workspace.ViewModels.Dialogs"
+             x:Class="Workspace.UI.Views.Dialogs.ReconcilePreviewDialogView"
+             x:DataType="vm:ReconcilePreviewDialogViewModel">
+  <StackPanel Spacing="12" Width="560">
+    <TextBlock Classes="muted" Text="{Binding FolderName}" />
+    <CheckBox Content="Select all" IsChecked="{Binding AllSelected}" />
+    <ListBox ItemsSource="{Binding Rows}" MaxHeight="360" SelectionMode="Single">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:ReconcileRowViewModel">
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+            <CheckBox IsChecked="{Binding IsSelected}" VerticalAlignment="Center" />
+            <StackPanel Grid.Column="1" Spacing="1">
+              <TextBlock Text="{Binding Name}" Classes="mono" TextTrimming="CharacterEllipsis" />
+              <TextBlock Classes="caption" Text="{Binding Path}" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="1" HorizontalAlignment="Right">
+              <TextBlock Text="{Binding Action}" />
+              <TextBlock Classes="caption" Text="{Binding Detail}" />
+            </StackPanel>
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <StackPanel Classes="dialogButtons">
+      <Button Content="Cancel" Command="{Binding CancelCommand}" IsCancel="True" />
+      <Button Content="Reconcile" Command="{Binding ReconcileCommand}" IsDefault="True"
+              Classes="Primary" Theme="{DynamicResource SolidButton}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:docs="using:Workspace.ViewModels.Documents"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.Controls.HistoryTable"
+             x:Name="Root"
+             x:DataType="docs:HistoryTableViewModel">
+  <DockPanel Grid.IsSharedSizeScope="True">
+    <Border DockPanel.Dock="Top" Classes="historyHeader">
+      <ContentControl Content="{Binding}" ContentTemplate="{Binding HeaderTemplate, ElementName=Root}" />
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Classes="historyError" IsVisible="{Binding HasError}">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+        <TextBlock Classes="icon statusError" Text="{x:Static theme:Codicons.Error}" VerticalAlignment="Top" />
+        <SelectableTextBlock Grid.Column="1" Text="{Binding ErrorMessage}" TextWrapping="Wrap" />
+        <Button Grid.Column="2" Content="Retry" Command="{Binding RetryCommand}" />
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Classes="historyFooter" IsVisible="{Binding CanLoadMore}">
+      <Panel>
+        <Button Content="Load more" HorizontalAlignment="Center" Command="{Binding LoadMoreCommand}"
+                IsVisible="{Binding !IsLoadingMore}" />
+        <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" IsVisible="{Binding IsLoadingMore}">
+          <TextBlock Classes="icon spin" Text="{x:Static theme:Codicons.Loading}" />
+          <TextBlock Classes="muted" Text="Loading..." VerticalAlignment="Center" />
+        </StackPanel>
+      </Panel>
+    </Border>
+
+    <Panel>
+      <ListBox x:Name="List" Classes="historyTable" ItemsSource="{Binding Rows}"
+               ItemTemplate="{Binding RowTemplate, ElementName=Root}" SelectionMode="Single" />
+
+      <StackPanel Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding ShowEmpty}">
+        <TextBlock Classes="icon activityIcon muted" Text="{x:Static theme:Codicons.History}" />
+        <TextBlock Classes="muted" Text="No history found." />
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center"
+                  IsVisible="{Binding IsLoading}">
+        <TextBlock Classes="icon spin" Text="{x:Static theme:Codicons.Loading}" />
+        <TextBlock Classes="muted" Text="Loading history..." VerticalAlignment="Center" />
+      </StackPanel>
+    </Panel>
+  </DockPanel>
+</UserControl>

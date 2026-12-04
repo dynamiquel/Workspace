@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Workspace.ViewModels.Dialogs"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.Dialogs.ConnectionDialogView"
+             x:DataType="vm:ConnectionDialogViewModel">
+  <StackPanel Spacing="12" Width="420">
+    <TextBlock Classes="caption" Text="Server (P4PORT)" />
+    <TextBox x:Name="PortBox" Text="{Binding Port}" PlaceholderText="ssl:perforce.example.com:1666" />
+    <TextBlock Classes="caption" Text="User" />
+    <TextBox Text="{Binding User}" />
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6" IsVisible="{Binding HasStatus}">
+      <TextBlock Classes="icon statusError" Text="{x:Static theme:Codicons.Error}" VerticalAlignment="Top"
+                 IsVisible="{Binding StatusIsError}" />
+      <TextBlock Classes="icon statusSuccess" Text="{x:Static theme:Codicons.Check}" VerticalAlignment="Top"
+                 IsVisible="{Binding !StatusIsError}" />
+      <SelectableTextBlock Grid.Column="1" Text="{Binding StatusMessage}" TextWrapping="Wrap"
+                           Classes.statusError="{Binding StatusIsError}" />
+    </Grid>
+    <Grid ColumnDefinitions="Auto,*,Auto">
+      <Button Content="Test" Command="{Binding TestCommand}" />
+      <StackPanel Grid.Column="2" Classes="dialogButtons">
+        <Button Content="Cancel" Command="{Binding CancelCommand}" IsCancel="True" />
+        <Button Content="Save" Command="{Binding SaveCommand}" IsDefault="True"
+                Classes="Primary" Theme="{DynamicResource SolidButton}" />
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</UserControl>

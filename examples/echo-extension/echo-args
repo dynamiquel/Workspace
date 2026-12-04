@@ -1,0 +1,9 @@
+#!/bin/sh
+# Workspace sample tool: prints each argument on its own line, then the P4 environment it was given.
+# Must keep LF line endings (see .gitattributes).
+for arg in "$@"; do
+  echo "arg: $arg"
+done
+echo "P4PORT=$P4PORT"
+echo "P4USER=$P4USER"
+echo "P4CLIENT=$P4CLIENT"

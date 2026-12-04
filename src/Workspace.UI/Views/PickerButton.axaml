@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Workspace.ViewModels.TopBar"
+             xmlns:theme="using:Workspace.UI.Themes"
+             xmlns:views="using:Workspace.UI.Views"
+             x:Class="Workspace.UI.Views.PickerButton"
+             x:DataType="vm:PickerViewModel">
+  <Button x:Name="OpenButton" Classes="picker" IsEnabled="{Binding IsEnabled}"
+          ToolTip.Tip="{Binding ToolTip}" ToolTip.ShowOnDisabled="True">
+    <StackPanel Orientation="Horizontal" Spacing="6">
+      <TextBlock Classes="icon" Text="{Binding $parent[views:PickerButton].Icon}" />
+      <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+      <TextBlock Classes="icon" Text="{x:Static theme:Codicons.ChevronDown}" />
+    </StackPanel>
+    <Button.Flyout>
+      <Flyout Placement="BottomEdgeAlignedLeft">
+        <Border Classes="pickerPopup">
+          <StackPanel Spacing="6">
+            <TextBox x:Name="FilterBox" Text="{Binding Filter}" PlaceholderText="{Binding FilterPlaceholder}" />
+            <CheckBox Content="{Binding OptionText}" IsChecked="{Binding IsOptionChecked}" IsVisible="{Binding HasOption}" />
+            <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsLoading}">
+              <TextBlock Classes="icon spin" Text="{x:Static theme:Codicons.Loading}" />
+              <TextBlock Classes="muted" Text="Loading..." />
+            </StackPanel>
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6" IsVisible="{Binding HasError}">
+              <TextBlock Classes="icon statusError" Text="{x:Static theme:Codicons.Error}" VerticalAlignment="Top" />
+              <SelectableTextBlock Grid.Column="1" Text="{Binding Error}" TextWrapping="Wrap" />
+            </Grid>
+            <TextBlock Classes="muted" Text="{Binding EmptyText}" IsVisible="{Binding ShowEmpty}" />
+            <ListBox x:Name="Items" Classes="picker" ItemsSource="{Binding Visible}" SelectionMode="Single">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:PickerItemViewModel">
+                  <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="2">
+                    <Border Width="{Binding Indent}" />
+                    <Panel Grid.Column="1" Width="16" Height="16">
+                      <Button Classes="icon pickerToggle" Width="16" Height="16" Padding="0"
+                              Command="{Binding ToggleCommand}" IsVisible="{Binding HasChildren}">
+                        <Panel>
+                          <TextBlock Classes="icon" Text="{x:Static theme:Codicons.ChevronRight}" IsVisible="{Binding !IsExpanded}" />
+                          <TextBlock Classes="icon" Text="{x:Static theme:Codicons.ChevronDown}" IsVisible="{Binding IsExpanded}" />
+                        </Panel>
+                      </Button>
+                    </Panel>
+                    <StackPanel Grid.Column="2">
+                      <TextBlock Text="{Binding Title}" Classes.current="{Binding IsCurrent}" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Classes="caption" Text="{Binding Detail}" IsVisible="{Binding HasDetail}"
+                                 TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </StackPanel>
+        </Border>
+      </Flyout>
+    </Button.Flyout>
+  </Button>
+</UserControl>

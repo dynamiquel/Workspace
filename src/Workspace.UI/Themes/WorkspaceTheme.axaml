@@ -1,0 +1,637 @@
+<!-- App-wide styles on top of Semi. Use these classes in views instead of setting fonts/colors inline. -->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:menus="using:Workspace.ViewModels.Menus"
+        xmlns:theme="using:Workspace.UI.Themes">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Workspace.UI/Themes/Colors.axaml" />
+        <ResourceInclude Source="avares://Workspace.UI/Themes/Typography.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <!-- AvaloniaEdit's Fluent theme asks for Fluent v2 keys that Semi does not ship. -->
+      <StaticResource x:Key="ContentControlThemeFontFamily" ResourceKey="Workspace.Font.Sans" />
+      <StaticResource x:Key="ControlContentThemeFontSize" ResourceKey="Workspace.FontSize.Body" />
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Surface.Window}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Workspace.Font.Sans}" />
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.Body}" />
+  </Style>
+
+  <!-- Text -->
+  <Style Selector="TextBlock.header">
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.Header}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.Title}" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="TextBlock.caption">
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.Caption}" />
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText2}" />
+  </Style>
+  <Style Selector="TextBlock.muted">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText2}" />
+  </Style>
+  <!-- Covers SelectableTextBlock too (it derives from TextBlock). -->
+  <Style Selector="TextBlock.mono">
+    <Setter Property="FontFamily" Value="{DynamicResource Workspace.Font.Mono}" />
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.Code}" />
+  </Style>
+  <Style Selector="TextBox.mono">
+    <Setter Property="FontFamily" Value="{DynamicResource Workspace.Font.Mono}" />
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.Code}" />
+  </Style>
+
+  <!-- Icons: <TextBlock Classes="icon" Text="{x:Static theme:Codicons.History}" /> -->
+  <Style Selector="TextBlock.icon">
+    <Setter Property="FontFamily" Value="{DynamicResource Workspace.Font.Icons}" />
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.Icon}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+
+  <!-- Square icon-only button for toolbars and the activity bar -->
+  <Style Selector="Button.icon">
+    <Setter Property="Theme" Value="{DynamicResource BorderlessButton}" />
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText1}" />
+    <Setter Property="Padding" Value="6" />
+    <Setter Property="MinWidth" Value="28" />
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+
+  <Style Selector="ToggleButton.icon">
+    <Setter Property="Theme" Value="{DynamicResource BorderlessButton}" />
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText1}" />
+    <Setter Property="Padding" Value="6" />
+    <Setter Property="MinWidth" Value="28" />
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+  <Style Selector="ToggleButton.icon:checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SemiColorFill2}" />
+  </Style>
+  <Style Selector="ToggleButton.icon:checked">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorPrimary}" />
+  </Style>
+
+  <!-- Visible keyboard focus on every focusable control. -->
+  <Style Selector="Button:focus">
+    <Setter Property="FocusAdorner">
+      <Template>
+        <Border BorderBrush="{DynamicResource Workspace.Accent}" BorderThickness="1" CornerRadius="6"
+                Margin="-2" IsHitTestVisible="False" />
+      </Template>
+    </Setter>
+  </Style>
+  <Style Selector="ToggleButton:focus">
+    <Setter Property="FocusAdorner">
+      <Template>
+        <Border BorderBrush="{DynamicResource Workspace.Accent}" BorderThickness="1" CornerRadius="6"
+                Margin="-2" IsHitTestVisible="False" />
+      </Template>
+    </Setter>
+  </Style>
+  <Style Selector="ListBoxItem:focus">
+    <Setter Property="FocusAdorner">
+      <Template>
+        <Border BorderBrush="{DynamicResource Workspace.Accent}" BorderThickness="1" Margin="-1"
+                IsHitTestVisible="False" />
+      </Template>
+    </Setter>
+  </Style>
+  <Style Selector="TextBox:focus">
+    <Setter Property="FocusAdorner">
+      <Template>
+        <Border BorderBrush="{DynamicResource Workspace.Accent}" BorderThickness="1" CornerRadius="4"
+                Margin="-1" IsHitTestVisible="False" />
+      </Template>
+    </Setter>
+  </Style>
+  <Style Selector="ComboBox:focus">
+    <Setter Property="FocusAdorner">
+      <Template>
+        <Border BorderBrush="{DynamicResource Workspace.Accent}" BorderThickness="1" CornerRadius="4"
+                Margin="-1" IsHitTestVisible="False" />
+      </Template>
+    </Setter>
+  </Style>
+  <Style Selector="CheckBox:focus">
+    <Setter Property="FocusAdorner">
+      <Template>
+        <Border BorderBrush="{DynamicResource Workspace.Accent}" BorderThickness="1" CornerRadius="4"
+                Margin="-1" IsHitTestVisible="False" />
+      </Template>
+    </Setter>
+  </Style>
+  <Style Selector="MenuItem:focus">
+    <Setter Property="FocusAdorner">
+      <Template>
+        <Border BorderBrush="{DynamicResource Workspace.Accent}" BorderThickness="1" Margin="-1"
+                IsHitTestVisible="False" />
+      </Template>
+    </Setter>
+  </Style>
+
+  <Style Selector="GridSplitter">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Border.Subtle}" />
+    <Setter Property="MinWidth" Value="1" />
+    <Setter Property="MinHeight" Value="1" />
+  </Style>
+
+  <!-- Status colors for icons and messages -->
+  <Style Selector="TextBlock.statusError">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorDanger}" />
+  </Style>
+  <Style Selector="TextBlock.statusWarning">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorWarning}" />
+  </Style>
+  <Style Selector="TextBlock.statusSuccess">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorSuccess}" />
+  </Style>
+  <Style Selector="TextBlock.statusInfo">
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Accent}" />
+  </Style>
+
+  <!-- Side panel and log panel headers -->
+  <Style Selector="TextBlock.panelTitle">
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.Caption}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText2}" />
+  </Style>
+
+  <!-- Activity bar -->
+  <Style Selector="StackPanel.activityBar">
+    <Setter Property="Spacing" Value="4" />
+    <Setter Property="Margin" Value="4,6" />
+  </Style>
+  <Style Selector="Button.activity">
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Height" Value="40" />
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText2}" />
+  </Style>
+  <Style Selector="Button.activity.selected">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText0}" />
+    <Setter Property="Background" Value="{DynamicResource SemiColorFill1}" />
+  </Style>
+  <Style Selector="TextBlock.activityIcon">
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.ActivityIcon}" />
+  </Style>
+
+  <!-- Document tabs -->
+  <Style Selector="Border.tabStrip">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Surface.SideBar}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Workspace.Border.Subtle}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+  </Style>
+  <Style Selector="ListBox.tabs">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="ListBox.tabs ListBoxItem">
+    <Setter Property="Padding" Value="12,0,4,0" />
+    <Setter Property="MinHeight" Value="34" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText2}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Workspace.Border.Subtle}" />
+    <Setter Property="BorderThickness" Value="0,0,1,0" />
+  </Style>
+  <Style Selector="ListBox.tabs ListBoxItem:selected">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText0}" />
+  </Style>
+  <Style Selector="ListBox.tabs ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Surface.Editor}" />
+  </Style>
+  <Style Selector="TextBlock.preview">
+    <Setter Property="FontStyle" Value="Italic" />
+  </Style>
+  <Style Selector="Button.tabClose">
+    <Setter Property="MinWidth" Value="22" />
+    <Setter Property="MinHeight" Value="22" />
+    <Setter Property="Padding" Value="3" />
+  </Style>
+  <Style Selector="Button.tabClose TextBlock.icon">
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.Body}" />
+  </Style>
+
+  <!-- Status bar -->
+  <Style Selector="Border.statusBar">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Surface.StatusBar}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Workspace.Border.Subtle}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="Height" Value="24" />
+  </Style>
+  <Style Selector="Border.statusBar TextBlock">
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.Small}" />
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText2}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.statusBar TextBlock.icon">
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.Body}" />
+  </Style>
+  <Style Selector="Button.statusItem">
+    <Setter Property="Theme" Value="{DynamicResource BorderlessButton}" />
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="MinHeight" Value="23" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+  <Style Selector="StackPanel.statusItem">
+    <Setter Property="Orientation" Value="Horizontal" />
+    <Setter Property="Spacing" Value="5" />
+    <Setter Property="Margin" Value="8,0" />
+  </Style>
+  <Style Selector="MenuItem.statusItem">
+    <Setter Property="Padding" Value="8,0" />
+    <Setter Property="MinHeight" Value="23" />
+    <Setter Property="Height" Value="23" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+
+  <!-- Connection banner above the documents -->
+  <Style Selector="Border.banner">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Surface.Card}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Workspace.Border.Subtle}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="12,8" />
+  </Style>
+  <Style Selector="Border.banner.error">
+    <Setter Property="Background" Value="{DynamicResource SemiColorDangerLight}" />
+  </Style>
+
+  <!-- Toasts -->
+  <Style Selector="Border.toast">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Surface.Card}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SemiColorBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="12,10,6,10" />
+  </Style>
+
+  <!-- Menus filled from MenuItemViewModel lists: put class "bound" on the parent MenuItem or ContextMenu. -->
+  <Style Selector=".bound MenuItem" x:DataType="menus:MenuItemViewModel">
+    <Setter Property="Header" Value="{Binding Header}" />
+    <Setter Property="Command" Value="{Binding Command}" />
+    <Setter Property="ItemsSource" Value="{Binding Children}" />
+    <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
+    <Setter Property="ToolTip.Tip" Value="{Binding ToolTip}" />
+    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+    <Setter Property="Icon">
+      <Template>
+        <TextBlock x:DataType="menus:MenuItemViewModel" Classes="icon" Text="{x:Static theme:Codicons.Check}"
+                   IsVisible="{Binding IsChecked}" />
+      </Template>
+    </Setter>
+  </Style>
+
+  <!-- Top bar -->
+  <Style Selector="Border.topBar">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Surface.ActivityBar}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Workspace.Border.Subtle}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="6,3" />
+  </Style>
+  <Style Selector="Menu.topBar">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.picker">
+    <Setter Property="Theme" Value="{DynamicResource BorderlessButton}" />
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText1}" />
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="MaxWidth" Value="360" />
+  </Style>
+  <Style Selector="Border.pickerPopup">
+    <Setter Property="Width" Value="460" />
+    <Setter Property="Padding" Value="8" />
+  </Style>
+  <Style Selector="ListBox.picker">
+    <Setter Property="MaxHeight" Value="360" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="ListBox.picker ListBoxItem">
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="CornerRadius" Value="4" />
+  </Style>
+  <Style Selector="TextBlock.current">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Accent}" />
+  </Style>
+
+  <!-- Flat lazy tree -->
+  <Style Selector="ListBox.flatTree">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="ListBox.flatTree ListBoxItem">
+    <Setter Property="Padding" Value="4,1" />
+    <Setter Property="MinHeight" Value="22" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+  <Style Selector="Panel.treeChevron > TextBlock.icon">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Panel.treeChevron > TextBlock.expanded">
+    <Setter Property="RenderTransform" Value="rotate(90deg)" />
+  </Style>
+  <Style Selector="Button.treeRetry">
+    <Setter Property="Theme" Value="{DynamicResource BorderlessButton}" />
+    <Setter Property="Padding" Value="6,0" />
+    <Setter Property="MinHeight" Value="0" />
+  </Style>
+
+  <!-- Spinning icon for running work; only animates while shown. -->
+  <Style Selector="TextBlock.spin[IsVisible=True]">
+    <Setter Property="RenderTransform" Value="rotate(0deg)" />
+    <Style.Animations>
+      <Animation Duration="0:0:1" IterationCount="Infinite">
+        <KeyFrame Cue="0%">
+          <Setter Property="RotateTransform.Angle" Value="0" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="RotateTransform.Angle" Value="360" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!-- Explorer panel -->
+  <Style Selector="Border.explorerToolbar">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Surface.SideBar}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Workspace.Border.Subtle}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="6,4" />
+  </Style>
+  <Style Selector="Button.explorerMode">
+    <Setter Property="Theme" Value="{DynamicResource BorderlessButton}" />
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText2}" />
+    <Setter Property="Padding" Value="8,3" />
+    <Setter Property="MinHeight" Value="26" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.Small}" />
+  </Style>
+  <Style Selector="Button.explorerMode.selected">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Selection}" />
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText0}" />
+  </Style>
+  <Style Selector="Border.explorerOption">
+    <Setter Property="Padding" Value="8,2" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Workspace.Border.Subtle}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+  </Style>
+  <Style Selector="Border.explorerError">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Surface.Card}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Workspace.Border.Subtle}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="8,6" />
+  </Style>
+  <Style Selector="TextBlock.fileStatus">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText3}" />
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.Small}" />
+  </Style>
+  <Style Selector="TextBlock.fileStatus.folder">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText2}" />
+  </Style>
+  <Style Selector="TextBlock.fileStatus.localOnly">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText3}" />
+  </Style>
+  <Style Selector="TextBlock.fileStatus.openedEdit">
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Action.Edit}" />
+  </Style>
+  <Style Selector="TextBlock.fileStatus.openedAdd">
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Action.Add}" />
+  </Style>
+  <Style Selector="TextBlock.fileStatus.openedDelete">
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Action.Delete}" />
+  </Style>
+  <Style Selector="TextBlock.fileStatus.openedMove">
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Action.Move}" />
+  </Style>
+  <Style Selector="TextBlock.fileStatus.outdated">
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Status.Outdated}" />
+  </Style>
+  <Style Selector="TextBlock.fileStatus.notSynced">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText3}" />
+  </Style>
+  <Style Selector="TextBlock.fileStatus.locked">
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Status.Locked}" />
+  </Style>
+  <Style Selector="TextBlock.fileStatus.other">
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Status.OpenedByOther}" />
+  </Style>
+  <Style Selector="TextBlock.fileStatus.resolve">
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Status.NeedsResolve}" />
+  </Style>
+
+  <!-- History table and file document -->
+  <Style Selector="Border.historyHeader">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Surface.Card}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Workspace.Border.Subtle}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="10,5" />
+  </Style>
+  <Style Selector="TextBlock.historyColumn">
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.Caption}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText2}" />
+  </Style>
+  <Style Selector="ListBox.historyTable">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="ListBox.historyTable ListBoxItem">
+    <Setter Property="Padding" Value="10,3" />
+    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+  <Style Selector="Border.historyFooter">
+    <Setter Property="BorderBrush" Value="{DynamicResource Workspace.Border.Subtle}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="Padding" Value="8,5" />
+  </Style>
+  <Style Selector="Border.historyError">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Surface.Card}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Workspace.Border.Subtle}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="Padding" Value="8,6" />
+  </Style>
+  <Style Selector="Border.documentToolbar">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Surface.SideBar}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Workspace.Border.Subtle}" />
+    <Setter Property="BorderThickness" Value="0,1,0,1" />
+    <Setter Property="Padding" Value="8,3" />
+  </Style>
+  <Style Selector="Border.codeMetadata">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Surface.Editor}" />
+    <Setter Property="Padding" Value="32" />
+  </Style>
+  <Style Selector="Border.contentError">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Surface.Editor}" />
+    <Setter Property="Padding" Value="24" />
+  </Style>
+
+  <!-- Pending changelist cards and CL document -->
+  <Style Selector="ListBox.changelistCards">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="6" />
+  </Style>
+  <Style Selector="ListBox.changelistCards ListBoxItem">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Margin" Value="0,0,0,6" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Background" Value="{DynamicResource Workspace.Surface.Card}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Workspace.Border.Subtle}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="ListBox.changelistCards ListBoxItem:pointerover">
+    <Setter Property="Background" Value="{DynamicResource SemiColorFill1}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SemiColorBorder}" />
+  </Style>
+  <Style Selector="ListBox.changelistCards ListBoxItem:selected">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Selection}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Workspace.Accent}" />
+  </Style>
+  <Style Selector="Border.changelistCard">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="10,7" />
+  </Style>
+  <Style Selector="Button.cardNumber">
+    <Setter Property="Theme" Value="{DynamicResource BorderlessButton}" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <Style Selector="TextBlock.cardNumberText">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText0}" />
+  </Style>
+  <Style Selector="Border.badge">
+    <Setter Property="Background" Value="{DynamicResource SemiColorFill1}" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="5,1" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.badgeText">
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.Caption}" />
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText2}" />
+  </Style>
+  <Style Selector="TextBlock.badgeIcon">
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.Caption}" />
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText2}" />
+  </Style>
+  <Style Selector="Button.badgeButton">
+    <Setter Property="Theme" Value="{DynamicResource BorderlessButton}" />
+    <Setter Property="Padding" Value="5,1" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.badgeButton:pointerover /template/ ContentPresenter">
+    <Setter Property="Opacity" Value="0.8" />
+  </Style>
+  <Style Selector="Border.badge.shelved TextBlock.badgeText">
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Action.Move}" />
+  </Style>
+  <Style Selector="Border.badge.shelved TextBlock.badgeIcon">
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Action.Move}" />
+  </Style>
+  <Style Selector="Border.badge.resolve TextBlock.badgeText">
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Status.NeedsResolve}" />
+  </Style>
+  <Style Selector="Border.badge.outdated TextBlock.badgeText">
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Status.Outdated}" />
+  </Style>
+  <Style Selector="Border.badge.locked TextBlock.badgeText">
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Status.Locked}" />
+  </Style>
+  <Style Selector="Border.badge.matches TextBlock.badgeText">
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Status.Matches}" />
+  </Style>
+  <Style Selector="Border.badge.differs TextBlock.badgeText">
+    <Setter Property="Foreground" Value="{DynamicResource Workspace.Status.Differs}" />
+  </Style>
+  <Style Selector="Border.clDescription">
+    <Setter Property="Background" Value="{DynamicResource Workspace.Surface.Editor}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Workspace.Border.Subtle}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="12,8" />
+  </Style>
+  <Style Selector="ListBox.changelistFiles">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="ListBox.changelistFiles ListBoxItem">
+    <Setter Property="Padding" Value="12,4" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+
+  <!-- Operations popup -->
+  <Style Selector="Border.operationsPopup">
+    <Setter Property="Width" Value="380" />
+    <Setter Property="Padding" Value="10" />
+  </Style>
+  <Style Selector="ProgressBar.operation">
+    <Setter Property="MinHeight" Value="4" />
+    <Setter Property="Height" Value="4" />
+  </Style>
+
+  <!-- Log panel -->
+  <Style Selector="ListBox.log">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="ListBox.log ListBoxItem">
+    <Setter Property="Padding" Value="12,1" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+  <Style Selector="TextBlock.logTime">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText3}" />
+  </Style>
+  <Style Selector="TextBlock.logCommand">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText0}" />
+  </Style>
+  <Style Selector="TextBlock.logOutput">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText1}" />
+    <Setter Property="Margin" Value="16,0,0,0" />
+  </Style>
+  <Style Selector="TextBlock.logStatus">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorText2}" />
+  </Style>
+  <Style Selector="TextBlock.logError">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorDanger}" />
+  </Style>
+
+  <!-- Dialogs -->
+  <Style Selector="StackPanel.dialogButtons">
+    <Setter Property="Orientation" Value="Horizontal" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="Spacing" Value="8" />
+  </Style>
+  <Style Selector="StackPanel.dialogButtons Button">
+    <Setter Property="MinWidth" Value="80" />
+  </Style>
+  <Style Selector="TextBlock.dialogIcon">
+    <Setter Property="FontSize" Value="{DynamicResource Workspace.FontSize.DialogIcon}" />
+  </Style>
+  <Style Selector="TextBlock.dialogIcon.error">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorDanger}" />
+  </Style>
+  <Style Selector="TextBlock.dialogIcon.warning">
+    <Setter Property="Foreground" Value="{DynamicResource SemiColorWarning}" />
+  </Style>
+</Styles>

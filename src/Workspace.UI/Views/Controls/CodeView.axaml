@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:docs="using:Workspace.ViewModels.Documents"
+             xmlns:edit="using:AvaloniaEdit"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.Controls.CodeView"
+             x:DataType="docs:CodeViewModel">
+  <Grid>
+    <edit:TextEditor x:Name="Editor"
+                     IsReadOnly="True"
+                     ShowLineNumbers="True"
+                     HorizontalScrollBarVisibility="Auto"
+                     VerticalScrollBarVisibility="Auto"
+                     Background="{DynamicResource Workspace.Surface.Editor}"
+                     Foreground="{DynamicResource SemiColorText0}"
+                     LineNumbersForeground="{DynamicResource SemiColorText3}"
+                     Padding="6,4"
+                     IsVisible="{Binding ShowText}" />
+
+    <Border Classes="codeMetadata" IsVisible="{Binding ShowMetadata}">
+      <StackPanel Spacing="12" MaxWidth="560" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+          <TextBlock Classes="icon dialogIcon warning" Text="{x:Static theme:Codicons.Warning}" />
+          <TextBlock Classes="title" Text="{Binding MetadataTitle}" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <Grid ColumnDefinitions="90,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="5" ColumnSpacing="14">
+          <TextBlock Classes="muted" Text="Type" />
+          <SelectableTextBlock Grid.Column="1" Classes="mono" Text="{Binding MetadataType}" />
+          <TextBlock Grid.Row="1" Classes="muted" Text="Size" />
+          <SelectableTextBlock Grid.Row="1" Grid.Column="1" Classes="mono" Text="{Binding MetadataSize}" />
+          <TextBlock Grid.Row="2" Classes="muted" Text="Digest" />
+          <SelectableTextBlock Grid.Row="2" Grid.Column="1" Classes="mono" Text="{Binding MetadataDigest}"
+                              TextWrapping="Wrap" />
+        </Grid>
+
+        <TextBlock Classes="muted" TextWrapping="Wrap" TextAlignment="Center"
+                   Text="Use Open in Editor to view this file in your configured editor." />
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

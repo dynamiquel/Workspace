@@ -1,0 +1,3 @@
+{"data":"//tester-dev/Docs/readme.txt - must resolve //demo/Dev/Docs/readme.txt#2","level":0}
+{}
+{"code0":822418474,"code1":805641260,"data":"Merges still pending -- use 'resolve' to merge files.\nSubmit failed -- fix problems above then use 'p4 submit -c 10'.\n","fmt0":"Submit failed -- fix problems above then use '%'p4 submit -c'% %change%'.","fmt1":"Merges still pending -- use '%'resolve'%' to merge files.","generic":5,"severity":3,"severityformat":"error"}

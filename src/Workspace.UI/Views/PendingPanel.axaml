@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:pending="using:Workspace.ViewModels.Pending"
+             xmlns:views="using:Workspace.UI.Views"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.PendingPanel"
+             x:DataType="pending:PendingPanelViewModel">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Classes="explorerToolbar">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="4">
+        <TextBlock Classes="panelHeading" Text="Pending" VerticalAlignment="Center" />
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2">
+          <Button Classes="icon" Command="{Binding NewChangelistCommand}" ToolTip.Tip="New changelist">
+            <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Add}" />
+          </Button>
+          <Button Classes="icon" Command="{Binding RefreshNowCommand}" ToolTip.Tip="Refresh">
+            <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Refresh}" />
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Classes="historyError" IsVisible="{Binding HasError}">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+        <TextBlock Classes="icon statusError" Text="{x:Static theme:Codicons.Error}" VerticalAlignment="Top" />
+        <SelectableTextBlock Grid.Column="1" Text="{Binding ErrorMessage}" TextWrapping="Wrap" />
+        <Button Grid.Column="2" Content="Retry" Command="{Binding RefreshNowCommand}" />
+      </Grid>
+    </Border>
+
+    <Panel>
+      <ListBox x:Name="CardList" Classes="changelistCards" ItemsSource="{Binding Cards}"
+               SelectedItem="{Binding SelectedCard, Mode=TwoWay}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="pending:ChangelistCardViewModel">
+            <Border Classes="changelistCard" DragDrop.AllowDrop="True"
+                    DragDrop.DragOver="OnCardDragOver" DragDrop.Drop="OnCardDrop"
+                    Tapped="OnCardTapped" DoubleTapped="OnCardDoubleTapped">
+              <views:ChangelistCard />
+            </Border>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <StackPanel Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding ShowEmpty}">
+        <TextBlock Classes="icon activityIcon muted" Text="{x:Static theme:Codicons.SourceControl}" />
+        <TextBlock Classes="muted" Text="No pending changelists." />
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center"
+                  IsVisible="{Binding IsLoading}">
+        <TextBlock Classes="icon spin" Text="{x:Static theme:Codicons.Loading}" />
+        <TextBlock Classes="muted" Text="Loading pending changelists..." VerticalAlignment="Center" />
+      </StackPanel>
+    </Panel>
+  </DockPanel>
+</UserControl>

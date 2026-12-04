@@ -1,0 +1,25 @@
+// Sample Workspace extension. Copy this folder into the extensions folder
+// (Tools > Open extensions folder), then Tools > Reload extensions.
+// "echo-args" resolves to echo-args.cmd on Windows and to the echo-args shell script elsewhere.
+{
+  "id": "sample.echo",
+  "name": "Echo sample",
+  "tools": [
+    {
+      "id": "echo-context",
+      "label": "Echo context",
+      "exe": "echo-args",
+      "args": "--port {port} --user {user} --client {client}",
+      "showOutput": true
+    },
+    {
+      "id": "echo-changelist",
+      "label": "Echo changelist",
+      "exe": "echo-args",
+      "args": "--change {cl} --client {client}",
+      "contexts": ["changelist"],
+      "refreshOnExit": ["pending"],
+      "showOutput": true
+    }
+  ]
+}

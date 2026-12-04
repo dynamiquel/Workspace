@@ -1,0 +1,98 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:docs="using:Workspace.ViewModels.Documents"
+             xmlns:controls="using:Workspace.UI.Views.Controls"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.FileDocumentView"
+             x:DataType="docs:FileDocumentViewModel">
+  <UserControl.Resources>
+    <DataTemplate x:Key="FileHistoryHeader" x:DataType="docs:HistoryTableViewModel">
+      <Grid ColumnSpacing="14">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryRev" />
+          <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryChange" />
+          <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryDate" />
+          <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryUser" />
+          <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryAction" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Classes="historyColumn" Text="Rev" />
+        <TextBlock Grid.Column="1" Classes="historyColumn" Text="CL" />
+        <TextBlock Grid.Column="2" Classes="historyColumn" Text="Date" />
+        <TextBlock Grid.Column="3" Classes="historyColumn" Text="User" />
+        <TextBlock Grid.Column="4" Classes="historyColumn" Text="Action" />
+        <TextBlock Grid.Column="5" Classes="historyColumn" Text="Description" />
+      </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="FileHistoryRow" x:DataType="docs:HistoryRow">
+      <Grid ColumnSpacing="14">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryRev" />
+          <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryChange" />
+          <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryDate" />
+          <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryUser" />
+          <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryAction" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Classes="mono" Text="{Binding RevText}" />
+        <TextBlock Grid.Column="1" Classes="mono" Text="{Binding ChangeText}" />
+        <TextBlock Grid.Column="2" Classes="mono" Text="{Binding DateText}" />
+        <TextBlock Grid.Column="3" Text="{Binding UserText}" TextTrimming="CharacterEllipsis" />
+        <TextBlock Grid.Column="4" Text="{Binding ActionText}" TextTrimming="CharacterEllipsis" />
+        <TextBlock Grid.Column="5" Text="{Binding DescriptionText}" TextTrimming="CharacterEllipsis"
+                   ToolTip.Tip="{Binding Description}" />
+      </Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <Grid x:Name="Layout" RowDefinitions="2*,4,*">
+    <controls:HistoryTable x:Name="HistoryPane" DataContext="{Binding History}"
+                           HeaderTemplate="{StaticResource FileHistoryHeader}"
+                           RowTemplate="{StaticResource FileHistoryRow}" />
+
+    <GridSplitter Grid.Row="1" ResizeDirection="Rows" HorizontalAlignment="Stretch" />
+
+    <DockPanel x:Name="CodePane" Grid.Row="2">
+      <Border DockPanel.Dock="Top" Classes="documentToolbar">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Classes="caption" Text="{Binding ContentLabel}" VerticalAlignment="Center" />
+            <TextBlock Classes="icon spin" Text="{x:Static theme:Codicons.Loading}"
+                       IsVisible="{Binding IsContentLoading}" />
+          </StackPanel>
+
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2">
+            <Button Classes="icon" Command="{Binding DiffPreviousCommand}" ToolTip.Tip="Diff vs previous"
+                    IsVisible="{Binding HasDepotPath}">
+              <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Diff}" />
+            </Button>
+            <Button Classes="icon" Command="{Binding DiffWorkspaceCommand}" ToolTip.Tip="Diff vs workspace"
+                    IsVisible="{Binding HasDepotPath}">
+              <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Diff}" />
+            </Button>
+            <Button Classes="icon" Command="{Binding OpenInEditorCommand}" ToolTip.Tip="Open in Editor"
+                    IsVisible="{Binding HasLocalPath}">
+              <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Edit}" />
+            </Button>
+            <Button Classes="icon" Command="{Binding CopyDepotPathCommand}" ToolTip.Tip="Copy depot path"
+                    IsVisible="{Binding HasDepotPath}">
+              <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Copy}" />
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Grid>
+        <controls:CodeView DataContext="{Binding Code}" />
+
+        <Border Classes="contentError" IsVisible="{Binding HasContentError}">
+          <StackPanel Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520">
+            <TextBlock Classes="icon statusError dialogIcon" Text="{x:Static theme:Codicons.Error}" />
+            <SelectableTextBlock Text="{Binding ContentError}" TextWrapping="Wrap" TextAlignment="Center" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </DockPanel>
+  </Grid>
+</UserControl>

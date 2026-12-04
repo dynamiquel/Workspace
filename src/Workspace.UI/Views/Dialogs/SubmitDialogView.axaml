@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Workspace.ViewModels.Dialogs"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.Dialogs.SubmitDialogView"
+             x:DataType="vm:SubmitDialogViewModel">
+  <StackPanel Spacing="12" MinWidth="520">
+    <TextBlock Text="{Binding Title}" Classes="header" />
+    <TextBlock Text="Description" Classes="caption" />
+    <TextBox Text="{Binding Description}" AcceptsReturn="True" TextWrapping="Wrap"
+             MinHeight="90" MaxHeight="220" />
+
+    <Border Classes="badge resolve" IsVisible="{Binding HasNeedsResolve}" HorizontalAlignment="Left">
+      <TextBlock Classes="badgeText" Text="Some files still need resolve" />
+    </Border>
+
+    <TextBlock Classes="panelTitle" Text="Files" />
+    <ListBox ItemsSource="{Binding Files}" MaxHeight="220">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:SubmitFileRow">
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+            <TextBlock Classes="caption" Text="{Binding Action}" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Text="{Binding DepotPath}" TextTrimming="CharacterEllipsis" />
+            <TextBlock Grid.Column="2" Classes="icon statusError" Text="{x:Static theme:Codicons.Error}"
+                       IsVisible="{Binding NeedsResolve}" />
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+
+    <StackPanel Classes="dialogButtons">
+      <Button Content="Cancel" Command="{Binding CancelCommand}" IsCancel="True" />
+      <Button Content="Submit" Command="{Binding SubmitCommand}" Classes="Primary"
+              Theme="{DynamicResource SolidButton}" IsDefault="True" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

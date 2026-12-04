@@ -1,0 +1,3 @@
+command: p4 -p localhost:45471 -u tester -c tester-dev -ztag -Mj reconcile -n -e -a -d -c 11 //tester-dev/Docs/...
+exit: 0
+stderr:

@@ -1,0 +1,80 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:docs="using:Workspace.ViewModels.Documents"
+             xmlns:edit="using:AvaloniaEdit"
+             xmlns:diff="using:Workspace.UI.Views.Controls.DiffEditor"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.Controls.DiffView"
+             x:DataType="docs:DiffViewModel">
+  <Grid RowDefinitions="Auto,Auto,*">
+    <Border Classes="documentToolbar">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <TextBlock Classes="mono" Text="{Binding HunkText}" VerticalAlignment="Center" />
+          <TextBlock x:Name="StatsText" Classes="mono caption" Text="{Binding StatsText}" VerticalAlignment="Center" />
+          <TextBlock Classes="icon spin" Text="{x:Static theme:Codicons.Loading}" IsVisible="{Binding IsLoading}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2">
+          <ToggleButton Classes="icon" IsChecked="{Binding IgnoreWhitespace}"
+                        ToolTip.Tip="Ignore leading and trailing whitespace">
+            <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Whitespace}" />
+          </ToggleButton>
+          <Button Classes="icon" Command="{Binding PreviousHunkCommand}" ToolTip.Tip="Previous change (Shift+F7)">
+            <TextBlock Classes="icon" Text="{x:Static theme:Codicons.ArrowUp}" />
+          </Button>
+          <Button Classes="icon" Command="{Binding NextHunkCommand}" ToolTip.Tip="Next change (F7)">
+            <TextBlock Classes="icon" Text="{x:Static theme:Codicons.ArrowDown}" />
+          </Button>
+          <Button x:Name="RevertHunkButton" Classes="icon" Command="{Binding RevertHunkCommand}"
+                  ToolTip.Tip="Revert the current change in the working file"
+                  IsVisible="{Binding IsRightWritable}">
+            <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Discard}" />
+          </Button>
+          <Button x:Name="SaveButton" Classes="icon" Command="{Binding SaveCommand}" ToolTip.Tip="Save the working file (Ctrl+S)"
+                  IsVisible="{Binding IsRightWritable}">
+            <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Save}" />
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,26,*,14">
+      <TextBlock Classes="caption" Text="{Binding LeftTitle}" Margin="10,4" TextTrimming="CharacterEllipsis" />
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" Margin="10,4">
+        <TextBlock Classes="caption" Text="{Binding RightTitle}" TextTrimming="CharacterEllipsis" />
+        <TextBlock Classes="caption" Text="(edited)" IsVisible="{Binding IsDirty}"
+                   Foreground="{DynamicResource Workspace.Status.Outdated}" />
+      </StackPanel>
+    </Grid>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,26,*,14">
+      <edit:TextEditor x:Name="LeftEditor"
+                       IsReadOnly="True"
+                       HorizontalScrollBarVisibility="Auto"
+                       VerticalScrollBarVisibility="Hidden"
+                       Background="{DynamicResource Workspace.Surface.Editor}"
+                       Foreground="{DynamicResource SemiColorText0}"
+                       Padding="0,0,6,0" />
+
+      <diff:HunkActionStrip x:Name="Strip" Grid.Column="1" />
+
+      <edit:TextEditor x:Name="RightEditor" Grid.Column="2"
+                       IsReadOnly="True"
+                       HorizontalScrollBarVisibility="Auto"
+                       VerticalScrollBarVisibility="Auto"
+                       Background="{DynamicResource Workspace.Surface.Editor}"
+                       Foreground="{DynamicResource SemiColorText0}"
+                       Padding="0,0,6,0" />
+
+      <diff:OverviewRuler x:Name="Ruler" Grid.Column="3" />
+    </Grid>
+
+    <Border Grid.RowSpan="3" Classes="contentError" IsVisible="{Binding HasError}">
+      <StackPanel Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520">
+        <TextBlock Classes="icon statusError dialogIcon" Text="{x:Static theme:Codicons.Error}" />
+        <SelectableTextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" TextAlignment="Center" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

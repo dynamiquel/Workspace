@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Workspace.ViewModels.TopBar"
+             xmlns:theme="using:Workspace.UI.Themes"
+             xmlns:views="using:Workspace.UI.Views"
+             x:Class="Workspace.UI.Views.TopBar"
+             x:DataType="vm:TopBarViewModel">
+  <Border Classes="topBar">
+    <DockPanel>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="2">
+        <Button Classes="icon" Command="{Binding RefreshCommand}" ToolTip.Tip="Refresh (F5)">
+          <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Refresh}" />
+        </Button>
+        <Button Classes="picker" Command="{Binding GetLatestCommand}"
+                ToolTip.Tip="{x:Static vm:TopBarViewModel.GetLatestToolTip}">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <TextBlock Classes="icon" Text="{x:Static theme:Codicons.CloudDownload}" />
+            <TextBlock Text="Get Latest" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <Menu Classes="topBar">
+          <MenuItem ToolTip.Tip="Menu">
+            <MenuItem.Header>
+              <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Menu}" />
+            </MenuItem.Header>
+            <MenuItem Classes="bound" ItemsSource="{Binding ToolItems}" ToolTip.Tip="Tools from extensions">
+              <MenuItem.Header>
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Tools}" />
+                  <TextBlock Text="Tools" VerticalAlignment="Center" />
+                </StackPanel>
+              </MenuItem.Header>
+            </MenuItem>
+            <Separator />
+            <MenuItem Header="Settings..." InputGesture="Ctrl+," Command="{Binding OpenSettingsCommand}" />
+            <MenuItem Header="Keyboard shortcuts" InputGesture="F1" Command="{Binding ShowKeyboardShortcutsCommand}" />
+            <MenuItem Header="About Workspace" Command="{Binding OpenAboutCommand}" />
+          </MenuItem>
+        </Menu>
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Spacing="2">
+        <Menu Classes="topBar">
+          <MenuItem Classes="bound" ItemsSource="{Binding Connections.Items}" ToolTip.Tip="Switch connection">
+            <MenuItem.Header>
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Server}" />
+                <TextBlock Text="{Binding Session.ConnectionLabel}" VerticalAlignment="Center" />
+                <TextBlock Classes="icon" Text="{x:Static theme:Codicons.ChevronDown}" />
+              </StackPanel>
+            </MenuItem.Header>
+          </MenuItem>
+        </Menu>
+        <views:PickerButton DataContext="{Binding Workspaces}" Icon="{x:Static theme:Codicons.Repo}" />
+        <views:PickerButton DataContext="{Binding Streams}" Icon="{x:Static theme:Codicons.Layers}" />
+      </StackPanel>
+    </DockPanel>
+  </Border>
+</UserControl>

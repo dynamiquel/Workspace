@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shell="using:Workspace.ViewModels.Shell"
+             xmlns:logging="using:Workspace.ViewModels.Logging"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.LogPanel"
+             x:DataType="shell:ShellViewModel">
+  <DockPanel Background="{DynamicResource Workspace.Surface.Panel}">
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto,Auto" Margin="12,4,4,4">
+      <TextBlock Classes="panelTitle" Text="LOG" VerticalAlignment="Center" />
+      <Button Grid.Column="1" Classes="icon" Command="{Binding Log.CopyAllCommand}" ToolTip.Tip="Copy all">
+        <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Copy}" />
+      </Button>
+      <Button Grid.Column="2" Classes="icon" Command="{Binding Log.ClearCommand}" ToolTip.Tip="Clear">
+        <TextBlock Classes="icon" Text="{x:Static theme:Codicons.ClearAll}" />
+      </Button>
+      <Button Grid.Column="3" Classes="icon" Command="{Binding ToggleLogPanelCommand}" ToolTip.Tip="Hide (Ctrl+`)">
+        <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Close}" />
+      </Button>
+    </Grid>
+    <ListBox x:Name="Lines" Classes="log" ItemsSource="{Binding Log.Lines}">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="logging:LogLineViewModel">
+          <StackPanel>
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+              <TextBlock Classes="mono logTime" Text="{Binding TimeText}" />
+              <SelectableTextBlock Grid.Column="1" Classes="mono" Text="{Binding Text}" TextWrapping="Wrap"
+                                   Classes.logCommand="{Binding IsCommand}" Classes.logOutput="{Binding IsToolOutput}"
+                                   Classes.logError="{Binding IsError}" />
+              <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4">
+                <TextBlock Classes="icon spin" Text="{x:Static theme:Codicons.Loading}" IsVisible="{Binding IsRunning}" />
+                <TextBlock Classes="mono logStatus" Text="{Binding StatusText}" />
+              </StackPanel>
+            </Grid>
+            <SelectableTextBlock Classes="mono logError" Text="{Binding ErrorText}" IsVisible="{Binding HasError}"
+                                 TextWrapping="Wrap" Margin="96,0,0,0" />
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</UserControl>

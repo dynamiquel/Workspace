@@ -1,0 +1,3 @@
+command: p4 -p localhost:45471 -u tester -c tester-dev -ztag -Mj changes -l -s submitted -m 2 //tester-dev/Source/...
+exit: 0
+stderr:

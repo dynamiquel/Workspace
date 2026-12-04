@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Workspace.ViewModels.Dialogs"
+             x:Class="Workspace.UI.Views.Dialogs.FindChangelistDialogView"
+             x:DataType="vm:FindChangelistDialogViewModel">
+  <StackPanel Spacing="12" Width="420">
+    <TextBlock Classes="muted" TextWrapping="Wrap"
+               Text="Open a pending or submitted changelist by number." />
+    <TextBox Text="{Binding ChangeText}" Classes="mono" PlaceholderText="Changelist number" />
+    <SelectableTextBlock Classes="statusError" Text="{Binding Error}" TextWrapping="Wrap"
+                         IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <StackPanel Classes="dialogButtons">
+      <Button Content="Cancel" Command="{Binding CancelCommand}" IsCancel="True" />
+      <Button Content="Open" Command="{Binding FindCommand}" IsDefault="True"
+              Classes="Primary" Theme="{DynamicResource SolidButton}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

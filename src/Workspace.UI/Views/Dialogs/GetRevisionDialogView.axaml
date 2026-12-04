@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Workspace.ViewModels.Dialogs"
+             x:Class="Workspace.UI.Views.Dialogs.GetRevisionDialogView"
+             x:DataType="vm:GetRevisionDialogViewModel">
+  <StackPanel Spacing="12" Width="420">
+    <TextBlock Classes="caption" Text="{Binding FileName}" />
+    <TextBlock Classes="muted" Text="{Binding Explanation}" TextWrapping="Wrap" />
+    <TextBox Text="{Binding Revision}" Classes="mono" />
+    <SelectableTextBlock Classes="statusError" Text="{Binding Error}" TextWrapping="Wrap"
+                         IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <StackPanel Classes="dialogButtons">
+      <Button Content="Cancel" Command="{Binding CancelCommand}" IsCancel="True" />
+      <Button Content="Get" Command="{Binding GetCommand}" IsDefault="True"
+              Classes="Primary" Theme="{DynamicResource SolidButton}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

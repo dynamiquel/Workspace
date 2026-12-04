@@ -1,0 +1,8 @@
+command: p4 -p ssl:localhost:44867 -u tester -c tester-dev info
+exit: 1
+stderr:
+The authenticity of '127.0.0.1:44867' can't be established,
+this may be your first attempt to connect to this P4PORT.
+The fingerprint for the key sent to your client is
+D2:30:DC:DA:C3:E9:A8:0F:FD:2B:7E:2D:F1:66:29:E6:7F:26:15:01
+To allow connection use the 'p4 trust' command.

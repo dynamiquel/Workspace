@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:explorer="using:Workspace.ViewModels.Explorer"
+             xmlns:trees="using:Workspace.ViewModels.Trees"
+             xmlns:controls="using:Workspace.UI.Views.Controls"
+             xmlns:conv="using:Workspace.UI.Converters"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.ExplorerPanel"
+             x:DataType="explorer:ExplorerViewModel">
+  <UserControl.Resources>
+    <DataTemplate x:Key="ExplorerNodeTemplate" x:DataType="trees:ExplorerNodeViewModel">
+      <StackPanel Orientation="Horizontal" Spacing="6">
+        <TextBlock Classes="icon fileStatus" Text="{Binding Status, Converter={x:Static conv:FileStatusIconConverter.Instance}}"
+                   Classes.folder="{Binding IsFolder}" Classes.localOnly="{Binding IsLocalOnly}"
+                   Classes.openedEdit="{Binding IsOpenedEdit}" Classes.openedAdd="{Binding IsOpenedAdd}"
+                   Classes.openedDelete="{Binding IsOpenedDelete}" Classes.openedMove="{Binding IsOpenedMove}"
+                   Classes.outdated="{Binding IsOutdated}" Classes.notSynced="{Binding IsNotSynced}"
+                   Classes.locked="{Binding IsLockedByOther}" Classes.other="{Binding IsOpenedByOther}"
+                   Classes.resolve="{Binding NeedsResolve}" />
+        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                   ToolTip.Tip="{Binding ClientPath}" />
+      </StackPanel>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Classes="explorerToolbar">
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="4">
+        <TextBox x:Name="PathBox" Text="{Binding PathText}" Classes="mono"
+                 PlaceholderText="Depot, local or relative path"
+                 ToolTip.Tip="Type a path and press Enter to find it" />
+        <Button Grid.Column="1" Classes="icon" Command="{Binding GoToPathCommand}" ToolTip.Tip="Find path (Enter)">
+          <TextBlock Classes="icon" Text="{x:Static theme:Codicons.GoToFile}" />
+        </Button>
+        <Button Grid.Column="2" Classes="icon" Command="{Binding RefreshActiveCommand}" ToolTip.Tip="Refresh (F5)">
+          <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Refresh}" />
+        </Button>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Top" Classes="explorerOption" IsVisible="{Binding IsWorkspaceMode}">
+      <CheckBox Content="{x:Static explorer:ExplorerViewModel.ShowLocalOnlyText}" IsChecked="{Binding ShowLocalOnlyFiles}" />
+    </Border>
+
+    <Border DockPanel.Dock="Top" Classes="explorerError" IsVisible="{Binding HasLoadError}">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6">
+        <TextBlock Classes="icon statusError" Text="{x:Static theme:Codicons.Error}" VerticalAlignment="Top" />
+        <SelectableTextBlock Grid.Column="1" Text="{Binding LoadError}" TextWrapping="Wrap" />
+        <Button Grid.Column="2" Classes="treeRetry" Content="Retry" Command="{Binding RetryCommand}" />
+      </Grid>
+    </Border>
+
+    <Panel>
+      <Panel IsVisible="{Binding IsDepotMode}">
+        <controls:FlatTreeView DataContext="{Binding Depot.Tree}" NodeTemplate="{StaticResource ExplorerNodeTemplate}" />
+      </Panel>
+      <Panel IsVisible="{Binding IsWorkspaceMode}">
+        <controls:FlatTreeView DataContext="{Binding Workspace.Tree}" NodeTemplate="{StaticResource ExplorerNodeTemplate}" />
+      </Panel>
+
+      <StackPanel Orientation="Horizontal" Spacing="6" Margin="12,8" IsVisible="{Binding IsLoading}">
+        <TextBlock Classes="icon spin" Text="{x:Static theme:Codicons.Loading}" />
+        <TextBlock Classes="muted" Text="Loading..." />
+      </StackPanel>
+    </Panel>
+  </DockPanel>
+</UserControl>

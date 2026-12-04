@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:docs="using:Workspace.ViewModels.Documents"
+             xmlns:conv="using:Workspace.UI.Converters"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.DocumentTabs"
+             x:DataType="docs:DocumentsViewModel">
+  <Grid RowDefinitions="Auto,*" Background="{DynamicResource Workspace.Surface.Editor}">
+    <Border Classes="tabStrip" IsVisible="{Binding HasDocuments}">
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <ListBox x:Name="Tabs" Classes="tabs" ItemsSource="{Binding Documents}" SelectedItem="{Binding Active}">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Orientation="Horizontal" />
+            </ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="docs:IDocumentViewModel">
+              <StackPanel Orientation="Horizontal" Spacing="6" ToolTip.Tip="{Binding ToolTip}">
+                <TextBlock Text="{Binding Title}" Classes.preview="{Binding IsPreview}" VerticalAlignment="Center" />
+                <Button Classes="icon tabClose" ToolTip.Tip="Close (Ctrl+W)"
+                        Command="{Binding $parent[ListBox].((docs:DocumentsViewModel)DataContext).CloseCommand}"
+                        CommandParameter="{Binding}">
+                  <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Close}" />
+                </Button>
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </ScrollViewer>
+    </Border>
+
+    <!-- Every open document keeps its view; only the active one is visible. -->
+    <ItemsControl Grid.Row="1" ItemsSource="{Binding Documents}">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <Panel />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="docs:IDocumentViewModel">
+          <ContentControl Content="{Binding}">
+            <ContentControl.IsVisible>
+              <MultiBinding Converter="{x:Static conv:ReferenceEqualsConverter.Instance}">
+                <Binding />
+                <Binding Path="$parent[ItemsControl].((docs:DocumentsViewModel)DataContext).Active" />
+              </MultiBinding>
+            </ContentControl.IsVisible>
+          </ContentControl>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <StackPanel Grid.Row="1" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center"
+                IsVisible="{Binding !HasDocuments}">
+      <TextBlock Classes="icon activityIcon muted" Text="{x:Static theme:Codicons.Files}" />
+      <TextBlock Classes="muted" HorizontalAlignment="Center" Text="Open a file or changelist to see it here." />
+      <TextBlock Classes="caption" HorizontalAlignment="Center"
+                 Text="Explorer Ctrl+Shift+E  -  Pending Ctrl+Shift+G  -  Submitted Ctrl+Shift+H" />
+    </StackPanel>
+  </Grid>
+</UserControl>

@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Workspace.ViewModels.Dialogs"
+             x:Class="Workspace.UI.Views.Dialogs.AboutDialogView"
+             x:DataType="vm:AboutDialogViewModel">
+  <StackPanel Spacing="12" Width="560">
+    <StackPanel Spacing="2">
+      <TextBlock Text="{Binding Title}" Classes="header" />
+      <TextBlock Text="{Binding Version}" Classes="muted" />
+    </StackPanel>
+
+    <TextBlock TextWrapping="Wrap"
+               Text="A fast, lightweight Perforce client built with Avalonia, the .NET generic host and the p4 CLI." />
+    <Button Content="{Binding ProjectText}" Command="{Binding OpenProjectCommand}"
+            HorizontalAlignment="Left" ToolTip.Tip="{Binding ProjectText}" />
+
+    <TextBlock Classes="panelTitle" Text="LICENSE" />
+    <Border Classes="clDescription" MaxHeight="170">
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <SelectableTextBlock Text="{Binding MitLicenseText}" FontSize="{DynamicResource Workspace.FontSize.Caption}"
+                             TextWrapping="Wrap" />
+      </ScrollViewer>
+    </Border>
+
+    <TextBlock Classes="panelTitle" Text="THIRD-PARTY NOTICES" />
+    <ScrollViewer MaxHeight="190" HorizontalScrollBarVisibility="Disabled">
+      <ItemsControl ItemsSource="{Binding Notices}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Spacing="4" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:LicenseNotice">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+              <StackPanel Spacing="1">
+                <TextBlock Text="{Binding Name}" />
+                <TextBlock Classes="caption" Text="{Binding License}" />
+              </StackPanel>
+              <Button Grid.Column="1" Content="Open" Classes="treeRetry" VerticalAlignment="Center"
+                      ToolTip.Tip="{Binding Url}"
+                      Command="{Binding $parent[ItemsControl].((vm:AboutDialogViewModel)DataContext).OpenNoticeCommand}"
+                      CommandParameter="{Binding}" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+
+    <StackPanel Classes="dialogButtons">
+      <Button Content="Close" Command="{Binding CloseDialogCommand}" IsDefault="True" IsCancel="True" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

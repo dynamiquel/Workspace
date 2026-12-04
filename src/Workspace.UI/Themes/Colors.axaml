@@ -1,0 +1,153 @@
+<!-- All colors live here. Views reference these keys with DynamicResource; never hard-code colors in views. -->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.ThemeDictionaries>
+
+    <ResourceDictionary x:Key="Dark">
+      <!-- Semi overrides -->
+      <SolidColorBrush x:Key="SemiColorBackground0" Color="#17181B" />
+      <SolidColorBrush x:Key="SemiColorBackground1" Color="#1C1D21" />
+      <SolidColorBrush x:Key="SemiColorBackground2" Color="#222328" />
+      <SolidColorBrush x:Key="SemiColorBackground3" Color="#292A30" />
+      <SolidColorBrush x:Key="SemiColorBackground4" Color="#303138" />
+      <SolidColorBrush x:Key="SemiColorText0" Color="#ECEDEF" />
+      <SolidColorBrush x:Key="SemiColorText1" Color="#C7C9CE" />
+      <SolidColorBrush x:Key="SemiColorText2" Color="#9497A0" />
+      <SolidColorBrush x:Key="SemiColorText3" Color="#686B74" />
+      <SolidColorBrush x:Key="SemiColorFill0" Color="#0FFFFFFF" />
+      <SolidColorBrush x:Key="SemiColorFill1" Color="#1AFFFFFF" />
+      <SolidColorBrush x:Key="SemiColorFill2" Color="#26FFFFFF" />
+      <SolidColorBrush x:Key="SemiColorBorder" Color="#2A2B31" />
+      <SolidColorBrush x:Key="SemiColorPrimary" Color="#5B8DEF" />
+      <SolidColorBrush x:Key="SemiColorPrimaryPointerover" Color="#739FF2" />
+      <SolidColorBrush x:Key="SemiColorPrimaryActive" Color="#4778DB" />
+      <SolidColorBrush x:Key="SemiColorPrimaryDisabled" Color="#665B8DEF" />
+      <SolidColorBrush x:Key="SemiColorPrimaryLight" Color="#1F5B8DEF" />
+      <SolidColorBrush x:Key="SemiColorPrimaryLightPointerover" Color="#2E5B8DEF" />
+      <SolidColorBrush x:Key="SemiColorPrimaryLightActive" Color="#3D5B8DEF" />
+
+      <!-- Surfaces -->
+      <SolidColorBrush x:Key="Workspace.Surface.Window" Color="#17181B" />
+      <SolidColorBrush x:Key="Workspace.Surface.ActivityBar" Color="#131417" />
+      <SolidColorBrush x:Key="Workspace.Surface.SideBar" Color="#17181B" />
+      <SolidColorBrush x:Key="Workspace.Surface.Editor" Color="#1C1D21" />
+      <SolidColorBrush x:Key="Workspace.Surface.Panel" Color="#17181B" />
+      <SolidColorBrush x:Key="Workspace.Surface.StatusBar" Color="#131417" />
+      <SolidColorBrush x:Key="Workspace.Surface.Card" Color="#222328" />
+      <SolidColorBrush x:Key="Workspace.Border.Subtle" Color="#24252A" />
+      <SolidColorBrush x:Key="Workspace.Selection" Color="#335B8DEF" />
+      <SolidColorBrush x:Key="Workspace.Accent" Color="#5B8DEF" />
+
+      <!-- File actions (opened files) -->
+      <SolidColorBrush x:Key="Workspace.Action.Edit" Color="#5B8DEF" />
+      <SolidColorBrush x:Key="Workspace.Action.Add" Color="#57C27D" />
+      <SolidColorBrush x:Key="Workspace.Action.Delete" Color="#EF6A6A" />
+      <SolidColorBrush x:Key="Workspace.Action.Move" Color="#B48CF2" />
+      <SolidColorBrush x:Key="Workspace.Action.Integrate" Color="#E2B55A" />
+
+      <!-- File/CL status badges -->
+      <SolidColorBrush x:Key="Workspace.Status.Outdated" Color="#E2A04A" />
+      <SolidColorBrush x:Key="Workspace.Status.NeedsResolve" Color="#EF6A6A" />
+      <SolidColorBrush x:Key="Workspace.Status.Locked" Color="#E2B55A" />
+      <SolidColorBrush x:Key="Workspace.Status.OpenedByOther" Color="#8F95A3" />
+      <SolidColorBrush x:Key="Workspace.Status.Matches" Color="#57C27D" />
+      <SolidColorBrush x:Key="Workspace.Status.Differs" Color="#E2A04A" />
+
+      <!-- Diff -->
+      <SolidColorBrush x:Key="Workspace.Diff.Inserted" Color="#2E57C27D" />
+      <SolidColorBrush x:Key="Workspace.Diff.InsertedStrong" Color="#6657C27D" />
+      <SolidColorBrush x:Key="Workspace.Diff.InsertedGutter" Color="#57C27D" />
+      <SolidColorBrush x:Key="Workspace.Diff.Deleted" Color="#2EEF6A6A" />
+      <SolidColorBrush x:Key="Workspace.Diff.DeletedStrong" Color="#66EF6A6A" />
+      <SolidColorBrush x:Key="Workspace.Diff.DeletedGutter" Color="#EF6A6A" />
+      <SolidColorBrush x:Key="Workspace.Diff.Filler" Color="#08FFFFFF" />
+      <SolidColorBrush x:Key="Workspace.Diff.Hatch" Color="#1AFFFFFF" />
+      <SolidColorBrush x:Key="Workspace.Diff.CurrentHunk" Color="#5B8DEF" />
+
+      <!-- Merge editor -->
+      <SolidColorBrush x:Key="Workspace.Merge.Incoming" Color="#2E3B8EEA" />
+      <SolidColorBrush x:Key="Workspace.Merge.IncomingStrong" Color="#3B8EEA" />
+      <SolidColorBrush x:Key="Workspace.Merge.Current" Color="#2E40C8AE" />
+      <SolidColorBrush x:Key="Workspace.Merge.CurrentStrong" Color="#40C8AE" />
+      <SolidColorBrush x:Key="Workspace.Merge.Conflict" Color="#33EF6A6A" />
+      <SolidColorBrush x:Key="Workspace.Merge.ConflictStrong" Color="#EF6A6A" />
+      <SolidColorBrush x:Key="Workspace.Merge.Resolved" Color="#2457C27D" />
+      <SolidColorBrush x:Key="Workspace.Merge.ResolvedStrong" Color="#57C27D" />
+      <SolidColorBrush x:Key="Workspace.Merge.Header" Color="#14FFFFFF" />
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Light">
+      <!-- Semi overrides -->
+      <SolidColorBrush x:Key="SemiColorBackground0" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="SemiColorBackground1" Color="#F7F8FA" />
+      <SolidColorBrush x:Key="SemiColorBackground2" Color="#F1F2F5" />
+      <SolidColorBrush x:Key="SemiColorBackground3" Color="#E9EBEF" />
+      <SolidColorBrush x:Key="SemiColorBackground4" Color="#E1E3E8" />
+      <SolidColorBrush x:Key="SemiColorText0" Color="#1B1C1F" />
+      <SolidColorBrush x:Key="SemiColorText1" Color="#3A3C42" />
+      <SolidColorBrush x:Key="SemiColorText2" Color="#6A6D75" />
+      <SolidColorBrush x:Key="SemiColorText3" Color="#9A9DA5" />
+      <SolidColorBrush x:Key="SemiColorFill0" Color="#0A000000" />
+      <SolidColorBrush x:Key="SemiColorFill1" Color="#14000000" />
+      <SolidColorBrush x:Key="SemiColorFill2" Color="#1F000000" />
+      <SolidColorBrush x:Key="SemiColorBorder" Color="#E1E3E8" />
+      <SolidColorBrush x:Key="SemiColorPrimary" Color="#2F6BE0" />
+      <SolidColorBrush x:Key="SemiColorPrimaryPointerover" Color="#4A7FE6" />
+      <SolidColorBrush x:Key="SemiColorPrimaryActive" Color="#2459C4" />
+      <SolidColorBrush x:Key="SemiColorPrimaryDisabled" Color="#662F6BE0" />
+      <SolidColorBrush x:Key="SemiColorPrimaryLight" Color="#142F6BE0" />
+      <SolidColorBrush x:Key="SemiColorPrimaryLightPointerover" Color="#222F6BE0" />
+      <SolidColorBrush x:Key="SemiColorPrimaryLightActive" Color="#302F6BE0" />
+
+      <!-- Surfaces -->
+      <SolidColorBrush x:Key="Workspace.Surface.Window" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="Workspace.Surface.ActivityBar" Color="#F1F2F5" />
+      <SolidColorBrush x:Key="Workspace.Surface.SideBar" Color="#F7F8FA" />
+      <SolidColorBrush x:Key="Workspace.Surface.Editor" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="Workspace.Surface.Panel" Color="#F7F8FA" />
+      <SolidColorBrush x:Key="Workspace.Surface.StatusBar" Color="#F1F2F5" />
+      <SolidColorBrush x:Key="Workspace.Surface.Card" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="Workspace.Border.Subtle" Color="#E6E8EC" />
+      <SolidColorBrush x:Key="Workspace.Selection" Color="#2E2F6BE0" />
+      <SolidColorBrush x:Key="Workspace.Accent" Color="#2F6BE0" />
+
+      <!-- File actions (opened files) -->
+      <SolidColorBrush x:Key="Workspace.Action.Edit" Color="#2F6BE0" />
+      <SolidColorBrush x:Key="Workspace.Action.Add" Color="#2E9B57" />
+      <SolidColorBrush x:Key="Workspace.Action.Delete" Color="#D64545" />
+      <SolidColorBrush x:Key="Workspace.Action.Move" Color="#8A5CD6" />
+      <SolidColorBrush x:Key="Workspace.Action.Integrate" Color="#B8862B" />
+
+      <!-- File/CL status badges -->
+      <SolidColorBrush x:Key="Workspace.Status.Outdated" Color="#C27A1F" />
+      <SolidColorBrush x:Key="Workspace.Status.NeedsResolve" Color="#D64545" />
+      <SolidColorBrush x:Key="Workspace.Status.Locked" Color="#B8862B" />
+      <SolidColorBrush x:Key="Workspace.Status.OpenedByOther" Color="#6A6D75" />
+      <SolidColorBrush x:Key="Workspace.Status.Matches" Color="#2E9B57" />
+      <SolidColorBrush x:Key="Workspace.Status.Differs" Color="#C27A1F" />
+
+      <!-- Diff -->
+      <SolidColorBrush x:Key="Workspace.Diff.Inserted" Color="#262E9B57" />
+      <SolidColorBrush x:Key="Workspace.Diff.InsertedStrong" Color="#552E9B57" />
+      <SolidColorBrush x:Key="Workspace.Diff.InsertedGutter" Color="#2E9B57" />
+      <SolidColorBrush x:Key="Workspace.Diff.Deleted" Color="#26D64545" />
+      <SolidColorBrush x:Key="Workspace.Diff.DeletedStrong" Color="#55D64545" />
+      <SolidColorBrush x:Key="Workspace.Diff.DeletedGutter" Color="#D64545" />
+      <SolidColorBrush x:Key="Workspace.Diff.Filler" Color="#08000000" />
+      <SolidColorBrush x:Key="Workspace.Diff.Hatch" Color="#1A000000" />
+      <SolidColorBrush x:Key="Workspace.Diff.CurrentHunk" Color="#2F6BE0" />
+
+      <!-- Merge editor -->
+      <SolidColorBrush x:Key="Workspace.Merge.Incoming" Color="#262F6BE0" />
+      <SolidColorBrush x:Key="Workspace.Merge.IncomingStrong" Color="#2F6BE0" />
+      <SolidColorBrush x:Key="Workspace.Merge.Current" Color="#26178F7A" />
+      <SolidColorBrush x:Key="Workspace.Merge.CurrentStrong" Color="#178F7A" />
+      <SolidColorBrush x:Key="Workspace.Merge.Conflict" Color="#2BD64545" />
+      <SolidColorBrush x:Key="Workspace.Merge.ConflictStrong" Color="#D64545" />
+      <SolidColorBrush x:Key="Workspace.Merge.Resolved" Color="#1F2E9B57" />
+      <SolidColorBrush x:Key="Workspace.Merge.ResolvedStrong" Color="#2E9B57" />
+      <SolidColorBrush x:Key="Workspace.Merge.Header" Color="#0F000000" />
+    </ResourceDictionary>
+
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

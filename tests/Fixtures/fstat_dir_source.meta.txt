@@ -1,0 +1,3 @@
+command: p4 -p localhost:45471 -u tester -c tester-dev -ztag -Mj fstat -T depotFile,clientFile,path,haveRev,headRev,headAction,headType,headChange,action,change,type,unresolved,ourLock,otherOpen,otherLock,movedFile //tester-dev/Source/*
+exit: 0
+stderr:

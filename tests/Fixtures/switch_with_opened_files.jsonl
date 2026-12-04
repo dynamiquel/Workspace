@@ -1,0 +1,1 @@
+{"code0":805379828,"data":"Can't switch while files are open in a numbered changelist; 'p4 revert' files or 'p4 reopen' files into the default changelist\n","fmt0":"Can't switch while files are open in a numbered changelist; '%'p4 revert'%' files or '%'p4 reopen'%' files into the default changelist","generic":1,"severity":3,"severityformat":"error"}

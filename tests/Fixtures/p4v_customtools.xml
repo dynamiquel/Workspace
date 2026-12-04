@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--perforce-xml-version=1.0-->
+<!-- Hand-written sample of P4V's customtools.xml for P4VCustomToolsImporterTests (not a p4 capture). -->
+<CustomToolDefList varName="customtooldeflist">
+ <CustomToolDef>
+  <Definition>
+   <Name>Open in Editor</Name>
+   <Command>code</Command>
+   <Arguments>%F</Arguments>
+   <Shortcut></Shortcut>
+   <InitDir></InitDir>
+  </Definition>
+  <AddToContext>true</AddToContext>
+ </CustomToolDef>
+ <CustomToolDef>
+  <Definition>
+   <Name>Describe changelist</Name>
+   <Command>p4</Command>
+   <Arguments>-p $p -u $u -c $c describe -s %p</Arguments>
+  </Definition>
+  <Console>
+   <CloseOnExit>false</CloseOnExit>
+  </Console>
+  <AddToContext>true</AddToContext>
+  <Refresh>true</Refresh>
+ </CustomToolDef>
+ <CustomToolFolder>
+  <Name>Build</Name>
+  <CustomToolDefList>
+   <CustomToolDef>
+    <Definition>
+     <Name>Run script</Name>
+     <Command>C:\Tools\build {fast}.cmd</Command>
+     <Arguments>"%d" 100$% $$HOME $x</Arguments>
+     <InitDir>%f</InitDir>
+    </Definition>
+    <AddToContext>true</AddToContext>
+   </CustomToolDef>
+   <CustomToolDef>
+    <Definition>
+     <Name>Job report</Name>
+     <Command>report</Command>
+     <Arguments>%j</Arguments>
+    </Definition>
+   </CustomToolDef>
+   <CustomToolDef>
+    <Definition>
+     <Name>Ask</Name>
+     <Command>ask</Command>
+     <Arguments>$D</Arguments>
+    </Definition>
+    <Prompt>
+     <PromptText>Arguments?</PromptText>
+    </Prompt>
+   </CustomToolDef>
+  </CustomToolDefList>
+ </CustomToolFolder>
+</CustomToolDefList>

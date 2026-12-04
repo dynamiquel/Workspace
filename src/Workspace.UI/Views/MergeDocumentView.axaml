@@ -1,0 +1,90 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:docs="using:Workspace.ViewModels.Documents"
+             xmlns:edit="using:AvaloniaEdit"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.MergeDocumentView"
+             x:DataType="docs:MergeDocumentViewModel">
+  <Grid RowDefinitions="Auto,Auto,*,4,Auto,*">
+    <Border Classes="documentToolbar">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <TextBlock Classes="icon" Text="{x:Static theme:Codicons.GitMerge}" VerticalAlignment="Center" />
+          <TextBlock x:Name="SummaryText" Text="{Binding ConflictSummary}" VerticalAlignment="Center" Margin="2,0,6,0" />
+          <Button Classes="icon" Command="{Binding PreviousConflictCommand}" ToolTip.Tip="Previous conflict (Shift+F7)">
+            <TextBlock Classes="icon" Text="{x:Static theme:Codicons.ArrowUp}" />
+          </Button>
+          <Button Classes="icon" Command="{Binding NextConflictCommand}" ToolTip.Tip="Next conflict (F7)">
+            <TextBlock Classes="icon" Text="{x:Static theme:Codicons.ArrowDown}" />
+          </Button>
+          <TextBlock Classes="icon spin" Text="{x:Static theme:Codicons.Loading}" VerticalAlignment="Center"
+                     IsVisible="{Binding IsLoading}" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+          <Button Content="Accept all incoming" Command="{Binding AcceptAllTheirsCommand}" IsVisible="{Binding HasConflicts}"
+                  ToolTip.Tip="Take the incoming side for every conflict" />
+          <Button Content="Accept all current" Command="{Binding AcceptAllYoursCommand}" IsVisible="{Binding HasConflicts}"
+                  ToolTip.Tip="Take the current side for every conflict" />
+          <Button Content="Open in external tool" Command="{Binding OpenExternalToolCommand}"
+                  IsVisible="{Binding CanUseExternalTool}" />
+          <TextBlock Classes="icon spin" Text="{x:Static theme:Codicons.Loading}" VerticalAlignment="Center"
+                     IsVisible="{Binding IsRunningTool}" />
+          <Button x:Name="AcceptButton" Classes="Primary" Theme="{DynamicResource SolidButton}" Content="Accept merge" Command="{Binding AcceptCommand}"
+                  ToolTip.Tip="Write the result to the working file and mark it resolved" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,4,*">
+      <StackPanel Orientation="Horizontal" Spacing="6" Margin="10,4">
+        <Ellipse Width="8" Height="8" Fill="{DynamicResource Workspace.Merge.IncomingStrong}" VerticalAlignment="Center" />
+        <TextBlock Classes="caption" Text="{Binding TheirsTitle}" TextTrimming="CharacterEllipsis" />
+      </StackPanel>
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" Margin="10,4">
+        <Ellipse Width="8" Height="8" Fill="{DynamicResource Workspace.Merge.CurrentStrong}" VerticalAlignment="Center" />
+        <TextBlock Classes="caption" Text="{Binding YoursTitle}" TextTrimming="CharacterEllipsis" />
+      </StackPanel>
+    </Grid>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,4,*">
+      <edit:TextEditor x:Name="TheirsEditor"
+                       IsReadOnly="True"
+                       HorizontalScrollBarVisibility="Auto"
+                       VerticalScrollBarVisibility="Hidden"
+                       Background="{DynamicResource Workspace.Surface.Editor}"
+                       Foreground="{DynamicResource SemiColorText0}"
+                       Padding="0,0,6,0" />
+      <GridSplitter Grid.Column="1" ResizeDirection="Columns" HorizontalAlignment="Stretch" />
+      <edit:TextEditor x:Name="YoursEditor" Grid.Column="2"
+                       IsReadOnly="True"
+                       HorizontalScrollBarVisibility="Auto"
+                       VerticalScrollBarVisibility="Auto"
+                       Background="{DynamicResource Workspace.Surface.Editor}"
+                       Foreground="{DynamicResource SemiColorText0}"
+                       Padding="0,0,6,0" />
+    </Grid>
+
+    <GridSplitter Grid.Row="3" Height="4" ResizeDirection="Rows" />
+
+    <StackPanel Grid.Row="4" Orientation="Horizontal" Spacing="10" Margin="10,4">
+      <TextBlock Classes="caption" Text="Result" FontWeight="SemiBold" />
+      <TextBlock Classes="caption" Text="{Binding BaseTitle}" TextTrimming="CharacterEllipsis" />
+      <TextBlock Classes="caption" Text="Contains conflict markers" IsVisible="{Binding HasMarkers}"
+                 Foreground="{DynamicResource SemiColorDanger}" />
+    </StackPanel>
+
+    <edit:TextEditor Grid.Row="5" x:Name="ResultEditor"
+                     HorizontalScrollBarVisibility="Auto"
+                     VerticalScrollBarVisibility="Auto"
+                     Background="{DynamicResource Workspace.Surface.Editor}"
+                     Foreground="{DynamicResource SemiColorText0}"
+                     Padding="0,0,6,0" />
+
+    <Border Grid.RowSpan="6" Classes="contentError" IsVisible="{Binding HasError}">
+      <StackPanel Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520">
+        <TextBlock Classes="icon statusError dialogIcon" Text="{x:Static theme:Codicons.Error}" />
+        <SelectableTextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" TextAlignment="Center" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Workspace.ViewModels.Dialogs"
+             x:Class="Workspace.UI.Views.Dialogs.ChangelistPickerDialogView"
+             x:DataType="vm:ChangelistPickerDialogViewModel">
+  <StackPanel Spacing="12" Width="500">
+    <TextBlock Classes="muted" Text="No pending changelists." IsVisible="{Binding IsEmpty}" />
+    <ListBox ItemsSource="{Binding Choices}" SelectedItem="{Binding Selected}" MaxHeight="360" SelectionMode="Single">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:ChangelistChoiceViewModel">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+            <TextBlock Classes="mono" Text="{Binding NumberText}" MinWidth="60" />
+            <StackPanel Grid.Column="1" Spacing="1">
+              <TextBlock Text="{Binding Description}" TextTrimming="CharacterEllipsis" MaxWidth="380" />
+              <TextBlock Classes="caption" Text="{Binding Detail}" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <StackPanel Classes="dialogButtons">
+      <Button Content="New..." Command="{Binding CreateNewCommand}" IsVisible="{Binding AllowNew}" />
+      <Button Content="Cancel" Command="{Binding CancelCommand}" IsCancel="True" />
+      <Button Content="Open" Command="{Binding OpenCommand}" IsDefault="True"
+              Classes="Primary" Theme="{DynamicResource SolidButton}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

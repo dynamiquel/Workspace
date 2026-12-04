@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Workspace.ViewModels.Dialogs"
+             x:Class="Workspace.UI.Views.Dialogs.EditDescriptionDialogView"
+             x:DataType="vm:EditDescriptionDialogViewModel">
+  <StackPanel Spacing="12" MinWidth="480">
+    <TextBox x:Name="DescriptionBox" Text="{Binding Description}" AcceptsReturn="True" TextWrapping="Wrap"
+             MinHeight="160" MaxHeight="400" />
+    <TextBlock Classes="caption" Text="Ctrl+Enter saves" />
+    <StackPanel Classes="dialogButtons">
+      <Button Content="Cancel" Command="{Binding CancelCommand}" IsCancel="True" />
+      <Button Content="Save" Command="{Binding SaveCommand}" Classes="Primary"
+              Theme="{DynamicResource SolidButton}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

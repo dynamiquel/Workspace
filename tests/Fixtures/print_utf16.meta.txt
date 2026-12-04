@@ -1,0 +1,5 @@
+command: p4 -p localhost:45471 -u tester -c tester-dev print -q -o /tmp/WorkspaceTests/4e9c698e4a41/print/print_utf16 //demo/Dev/Docs/utf16.txt#head
+exit: 0
+stderr:
+printed file bytes (escaped):
+\xFF\xFEu\x00t\x00f\x001\x006\x00 \x00f\x00i\x00l\x00e\x00\n\x00

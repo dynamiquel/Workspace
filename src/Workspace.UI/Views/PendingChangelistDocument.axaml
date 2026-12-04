@@ -1,0 +1,142 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:docs="using:Workspace.ViewModels.Documents"
+             xmlns:theme="using:Workspace.UI.Themes"
+             xmlns:ext="using:Workspace.ViewModels.Extensions"
+             xmlns:conv="using:Workspace.UI.Converters"
+             x:Class="Workspace.UI.Views.PendingChangelistDocument"
+             x:DataType="docs:PendingChangelistDocumentViewModel">
+  <UserControl.Resources>
+    <conv:BadgeColorConverter x:Key="BadgeColor" />
+    <DataTemplate x:Key="OpenedFileRow" x:DataType="docs:ChangelistFileRowViewModel">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <TextBlock Classes="icon fileStatus openedEdit" Text="{x:Static theme:Codicons.Edit}" IsVisible="{Binding IsEdit}" />
+          <TextBlock Classes="icon fileStatus openedAdd" Text="{x:Static theme:Codicons.Add}" IsVisible="{Binding IsAdd}" />
+          <TextBlock Classes="icon fileStatus openedDelete" Text="{x:Static theme:Codicons.Trash}" IsVisible="{Binding IsDelete}" />
+          <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Diff}" IsVisible="{Binding IsMove}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Spacing="1">
+          <TextBlock Text="{Binding FileName}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding DepotPath}" />
+          <TextBlock Classes="caption" Text="{Binding FolderPath}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+          <Border Classes="badge outdated" IsVisible="{Binding IsOutdated}">
+            <TextBlock Classes="badgeText" Text="OUTDATED" />
+          </Border>
+          <Border Classes="badge resolve" IsVisible="{Binding NeedsResolve}">
+            <TextBlock Classes="badgeText" Text="RESOLVE" />
+          </Border>
+          <Border Classes="badge locked" IsVisible="{Binding LockedByOther}" ToolTip.Tip="{Binding LockedText}">
+            <TextBlock Classes="badgeText" Text="LOCKED" />
+          </Border>
+          <Border Classes="badge" IsVisible="{Binding OpenedByOther}" ToolTip.Tip="{Binding OtherOpenText}">
+            <TextBlock Classes="badgeText" Text="{Binding OtherOpenText}" />
+          </Border>
+          <Border Classes="badge neutral" IsVisible="{Binding ShowNotShelved}">
+            <TextBlock Classes="badgeText" Text="not shelved" />
+          </Border>
+          <Border Classes="badge neutral" Classes.matches="{Binding IsMatches}"
+                  Classes.differs="{Binding IsDiffers}" IsVisible="{Binding HasMatchBadge}"
+                  ToolTip.Tip="Shelved copy">
+            <TextBlock Classes="badgeText" Text="{Binding MatchText}" />
+          </Border>
+        </StackPanel>
+      </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="ShelvedFileRow" x:DataType="docs:ChangelistFileRowViewModel">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+        <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Archive}" VerticalAlignment="Center" />
+
+        <StackPanel Grid.Column="1" Spacing="1">
+          <TextBlock Text="{Binding FileName}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding DepotPath}" />
+          <TextBlock Classes="caption" Text="{Binding FolderPath}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+
+        <Border Grid.Column="2" Classes="badge neutral" Classes.matches="{Binding IsMatches}"
+                Classes.differs="{Binding IsDiffers}" VerticalAlignment="Center">
+          <TextBlock Classes="badgeText" Text="{Binding MatchText}" />
+        </Border>
+      </Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <Grid RowDefinitions="Auto,Auto,*">
+    <Border Classes="documentToolbar">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Classes="cardNumber" Command="{Binding CopyNumberCommand}" ToolTip.Tip="Copy changelist number">
+            <TextBlock Classes="mono cardNumberText" Text="{Binding NumberText}" />
+          </Button>
+          <ItemsControl ItemsSource="{Binding Badges}" IsVisible="{Binding HasBadges}" VerticalAlignment="Center">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="4" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="ext:BadgeViewModel">
+                <Button Classes="badgeButton" Background="{Binding Color, Converter={StaticResource BadgeColor}}"
+                        Command="{Binding OpenCommand}" ToolTip.Tip="{Binding Url}">
+                  <TextBlock Classes="badgeText" Text="{Binding Text}" Foreground="{DynamicResource SemiColorText0}" />
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Classes="icon spin" Text="{x:Static theme:Codicons.Loading}" IsVisible="{Binding IsLoading}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <Menu Classes="topBar">
+            <MenuItem Header="Actions">
+              <MenuItem Header="Submit" Command="{Binding SubmitCommand}" IsEnabled="{Binding CanSubmit}" />
+              <MenuItem Header="Edit description..." Command="{Binding EditDescriptionCommand}" IsEnabled="{Binding CanEditDescription}" />
+              <MenuItem Header="Revert all files" Command="{Binding RevertAllCommand}" />
+              <MenuItem Header="Revert unchanged files" Command="{Binding RevertUnchangedCommand}" />
+              <MenuItem Header="Shelve" Command="{Binding ShelveCommand}" IsEnabled="{Binding CanShelve}" />
+              <MenuItem Header="Delete shelf" Command="{Binding DeleteShelfCommand}" IsVisible="{Binding HasShelvedFiles}" />
+              <MenuItem Header="Unshelve into this CL..." Command="{Binding UnshelveCommand}" />
+              <MenuItem Header="Resolve all (auto)" Command="{Binding ResolveAllCommand}" IsEnabled="{Binding CanSubmit}" />
+              <MenuItem Header="Open review in P4 Code Review" Command="{Binding OpenCodeReviewCommand}"
+                        IsVisible="{Binding CodeReview.IsAvailable}" />
+              <MenuItem Header="Create review in P4 Code Review" Command="{Binding CreateCodeReviewCommand}"
+                        IsVisible="{Binding CodeReview.IsAvailable}" />
+              <MenuItem Header="Delete CL" Command="{Binding DeleteChangeCommand}" IsEnabled="{Binding CanDeleteChange}" />
+            </MenuItem>
+          </Menu>
+          <TextBlock Classes="caption" Text="{Binding UserText}" VerticalAlignment="Center" />
+          <TextBlock Classes="caption" Text="{Binding ClientText}" VerticalAlignment="Center" />
+          <TextBlock Classes="caption" Text="{Binding DateText}" VerticalAlignment="Center" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="1" Classes="clDescription">
+      <SelectableTextBlock Text="{Binding Description}" TextWrapping="Wrap" MaxLines="4" />
+    </Border>
+
+    <TabControl Grid.Row="2" Classes="changelistTabs" HorizontalContentAlignment="Stretch"
+                VerticalContentAlignment="Stretch">
+      <TabItem Header="{Binding OpenedHeader}" HorizontalContentAlignment="Stretch"
+               VerticalContentAlignment="Stretch">
+        <ListBox x:Name="OpenedList" Classes="changelistFiles" SelectionMode="Multiple"
+                 ItemsSource="{Binding OpenedRows}" ItemTemplate="{StaticResource OpenedFileRow}" />
+      </TabItem>
+      <TabItem Header="{Binding ShelvedHeader}" IsVisible="{Binding HasShelvedFiles}"
+               HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+        <ListBox x:Name="ShelvedList" Classes="changelistFiles" SelectionMode="Multiple"
+                 ItemsSource="{Binding ShelvedRows}" ItemTemplate="{StaticResource ShelvedFileRow}" />
+      </TabItem>
+    </TabControl>
+
+    <Border Grid.RowSpan="3" Classes="contentError" IsVisible="{Binding HasError}">
+      <StackPanel Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520">
+        <TextBlock Classes="icon statusError dialogIcon" Text="{x:Static theme:Codicons.Error}" />
+        <SelectableTextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" TextAlignment="Center" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

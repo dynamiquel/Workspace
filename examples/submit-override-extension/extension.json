@@ -1,0 +1,29 @@
+// Sample Workspace extension: replaces Submit and adds a Jira-style badge.
+// Copy this folder into the extensions folder (Tools > Open extensions folder), then Tools > Reload extensions.
+// "submit-echo" resolves to submit-echo.cmd on Windows and to the submit-echo shell script elsewhere.
+{
+  "id": "sample.submit-override",
+  "name": "Submit override sample",
+  "tools": [
+    {
+      "id": "submit-echo",
+      "label": "Submit with the sample tool",
+      "exe": "submit-echo",
+      "args": "{cl}",
+      "contexts": ["changelist"],
+      "refreshOnExit": ["pending", "submitted"],
+      "showOutput": true
+    }
+  ],
+  "overrides": {
+    "changelist.submit": "submit-echo"
+  },
+  "badges": [
+    {
+      "pattern": "(?i)\\[jira:([A-Z]+-[0-9]+)\\]",
+      "name": "$1",
+      "color": "#95b1cc",
+      "url": "https://jira.example.com/browse/$1"
+    }
+  ]
+}

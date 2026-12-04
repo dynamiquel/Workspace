@@ -1,0 +1,65 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shell="using:Workspace.ViewModels.Shell"
+             xmlns:ops="using:Workspace.ViewModels.Operations"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.StatusBar"
+             x:DataType="shell:StatusBarViewModel">
+  <Border Classes="statusBar">
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Classes="statusItem" ToolTip.Tip="{Binding Operations.Summary}">
+          <StackPanel Orientation="Horizontal" Spacing="5">
+            <TextBlock Classes="icon spin" Text="{x:Static theme:Codicons.Loading}" IsVisible="{Binding Operations.IsBusy}" />
+            <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Check}" IsVisible="{Binding !Operations.IsBusy}" />
+            <TextBlock Text="{Binding Operations.ActiveCount}" IsVisible="{Binding Operations.IsBusy}" />
+            <TextBlock Text="{Binding Operations.CurrentText}" IsVisible="{Binding Operations.IsBusy}"
+                       MaxWidth="420" TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+          <Button.Flyout>
+            <Flyout Placement="TopEdgeAlignedRight">
+              <Border Classes="operationsPopup">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="panelTitle" Text="OPERATIONS" />
+                  <TextBlock Classes="muted" Text="Nothing running." IsVisible="{Binding !Operations.HasItems}" />
+                  <ScrollViewer MaxHeight="360" HorizontalScrollBarVisibility="Disabled">
+                    <ItemsControl ItemsSource="{Binding Operations.Items}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <StackPanel Spacing="10" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="ops:OperationItemViewModel">
+                          <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8">
+                            <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                            <ProgressBar Grid.Row="1" Classes="operation" Minimum="0" Maximum="100" Value="{Binding Percent}"
+                                         IsIndeterminate="{Binding IsIndeterminate}" Margin="0,4" />
+                            <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                              <TextBlock Classes="caption" Text="{Binding StatusText}" TextWrapping="Wrap"
+                                         Classes.statusError="{Binding IsFailed}" />
+                              <TextBlock Grid.Column="1" Classes="caption muted" Text="{Binding ElapsedText}"
+                                         VerticalAlignment="Top" />
+                            </Grid>
+                            <Button Grid.Column="1" Grid.RowSpan="3" Classes="icon" VerticalAlignment="Center"
+                                    Command="{Binding CancelCommand}" IsVisible="{Binding IsActive}" ToolTip.Tip="Cancel">
+                              <TextBlock Classes="icon" Text="{x:Static theme:Codicons.DebugStop}" />
+                            </Button>
+                          </Grid>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </ScrollViewer>
+                </StackPanel>
+              </Border>
+            </Flyout>
+          </Button.Flyout>
+        </Button>
+        <Button Classes="statusItem" Command="{Binding GetLatestCommand}" ToolTip.Tip="Get Latest">
+          <StackPanel Orientation="Horizontal" Spacing="5">
+            <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Sync}" />
+            <TextBlock Text="{Binding SyncedText}" />
+          </StackPanel>
+        </Button>
+    </StackPanel>
+  </Border>
+</UserControl>

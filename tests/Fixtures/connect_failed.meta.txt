@@ -1,0 +1,7 @@
+command: p4 -p localhost:46097 -u tester -c tester-dev -ztag -Mj info
+exit: 1
+stderr:
+Perforce client error:
+	Connect to server failed; check $P4PORT.
+	TCP connect to localhost:46097 failed.
+	connect: 127.0.0.1:46097: Connection refused

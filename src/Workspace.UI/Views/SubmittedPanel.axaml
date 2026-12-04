@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sub="using:Workspace.ViewModels.Submitted"
+             xmlns:views="using:Workspace.UI.Views"
+             xmlns:theme="using:Workspace.UI.Themes"
+             x:Class="Workspace.UI.Views.SubmittedPanel"
+             x:DataType="sub:SubmittedPanelViewModel">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Classes="explorerToolbar">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="4">
+        <TextBlock Classes="panelHeading" Text="Submitted" VerticalAlignment="Center" />
+        <Button Grid.Column="2" Classes="icon" Command="{Binding RefreshNowCommand}" ToolTip.Tip="Refresh">
+          <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Refresh}" />
+        </Button>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Top" Classes="explorerToolbar">
+      <StackPanel Spacing="4">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Classes="icon" Text="{x:Static theme:Codicons.Account}" VerticalAlignment="Center" />
+          <TextBox x:Name="UserFilterBox" Text="{Binding UserFilterText}" Width="150"
+                   PlaceholderText="Everyone" ToolTip.Tip="Filter by username; leave empty to show everyone" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Classes="caption" Text="Go to CL" VerticalAlignment="Center" />
+          <TextBox Text="{Binding GoToChangeText}" PlaceholderText="Number" Width="110" />
+          <Button Content="Go" Command="{Binding GoToChangeCommand}" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Classes="historyError" IsVisible="{Binding HasError}">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+        <TextBlock Classes="icon statusError" Text="{x:Static theme:Codicons.Error}" VerticalAlignment="Top" />
+        <SelectableTextBlock Grid.Column="1" Text="{Binding ErrorMessage}" TextWrapping="Wrap" />
+        <Button Grid.Column="2" Content="Retry" Command="{Binding RefreshNowCommand}" />
+      </Grid>
+    </Border>
+
+    <Panel>
+      <ListBox x:Name="CardList" Classes="changelistCards" ItemsSource="{Binding Cards}"
+               SelectedItem="{Binding SelectedCard, Mode=TwoWay}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="sub:SubmittedCardViewModel">
+            <Border Classes="changelistCard" Tapped="OnCardTapped" DoubleTapped="OnCardDoubleTapped">
+              <views:SubmittedCard />
+            </Border>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <StackPanel Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding ShowEmpty}">
+        <TextBlock Classes="icon activityIcon muted" Text="{x:Static theme:Codicons.History}" />
+        <TextBlock Classes="muted" Text="No submitted changelists." />
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center"
+                  IsVisible="{Binding IsLoading}">
+        <TextBlock Classes="icon spin" Text="{x:Static theme:Codicons.Loading}" />
+        <TextBlock Classes="muted" Text="Loading submitted changelists..." VerticalAlignment="Center" />
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                  IsVisible="{Binding CanLoadMore}" Margin="0,0,0,12">
+        <TextBlock Classes="icon spin" Text="{x:Static theme:Codicons.Loading}" IsVisible="{Binding IsLoadingMore}" />
+        <Button Content="Load more" Command="{Binding LoadMoreCommand}" />
+      </StackPanel>
+    </Panel>
+  </DockPanel>
+</UserControl>
