@@ -8,7 +8,7 @@ namespace Workspace.Core.Tests.Services;
 
 public sealed class LocalTreeServiceTests
 {
-    private const string Root = "/ws/dev";
+    private static readonly string Root = OperatingSystem.IsWindows() ? @"C:\ws\dev" : "/ws/dev";
     private static readonly ClientViewMapper Mapper = new(
         "c",
         ["//d/... //c/...", "-//d/Intermediate/... //c/Intermediate/..."],
@@ -16,19 +16,21 @@ public sealed class LocalTreeServiceTests
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
+    private static string Local(params string[] parts) => Path.Combine([Root, .. parts]);
+
     private readonly FakeFileSystem _files = new()
     {
         Directories =
         {
-            [Root] = [Root + "/Source", Root + "/Intermediate"],
-            [Root + "/Source"] = [],
-            [Root + "/Intermediate"] = [],
+            [Root] = [Local("Source"), Local("Intermediate")],
+            [Local("Source")] = [],
+            [Local("Intermediate")] = [],
         },
         Files =
         {
-            [Root] = [Root + "/Local.txt"],
-            [Root + "/Source"] = [Root + "/Source/A.cpp", Root + "/Source/LocalOnly.txt"],
-            [Root + "/Intermediate"] = [Root + "/Intermediate/x.obj"],
+            [Root] = [Local("Local.txt")],
+            [Local("Source")] = [Local("Source", "A.cpp"), Local("Source", "LocalOnly.txt")],
+            [Local("Intermediate")] = [Local("Intermediate", "x.obj")],
         },
     };
 
@@ -117,7 +119,7 @@ public sealed class LocalTreeServiceTests
         ];
 
         private static FileState State(string name, int? have, string headAction, string? openAction) =>
-            new($"//d/Source/{name}", $"//c/Source/{name}", $"{Root}/Source/{name}", have, 1, headAction, "text", 1,
+            new($"//d/Source/{name}", $"//c/Source/{name}", Local("Source", name), have, 1, headAction, "text", 1,
                 openAction, openAction is null ? null : 0, "text", false, false, false, [], null);
     }
 }

@@ -18,7 +18,7 @@ public sealed class RecordMappersTests
 
         var header = Assert.Single(states, s => s.DepotPath == "//demo/Dev/Source/B.h");
         Assert.Equal("//tester-dev/Source/B.h", header.ClientPath);
-        Assert.Equal(Path.Combine(Root, "Source", "B.h"), header.LocalPath);
+        Assert.Equal($"{Root}/Source/B.h", header.LocalPath);
         Assert.Equal("edit", header.OpenAction);
         Assert.Equal(9, header.OpenChange);
         Assert.Equal("text", header.OpenType);

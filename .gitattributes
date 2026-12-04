@@ -3,3 +3,7 @@ examples/echo-extension/echo-args text eol=lf
 examples/submit-override-extension/submit-echo text eol=lf
 
 publish.sh text eol=lf
+
+# These are byte-for-byte p4 captures. Converting their line endings changes
+# what the parser tests are asserting.
+tests/Fixtures/** -text
