@@ -1,4 +1,5 @@
 # Workspace
+[![CI](https://github.com/dynamiquel/Workspace/actions/workflows/ci.yml/badge.svg)](https://github.com/dynamiquel/Workspace/actions/workflows/ci.yml)
 
 A fast, lightweight desktop client for Perforce (Helix Core), built with .NET and Avalonia. It runs on
 Windows, Linux and macOS and covers the everyday loop: browse, check out, diff, resolve, shelve, submit
