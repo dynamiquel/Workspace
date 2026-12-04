@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
 
     steps:
       - name: Checkout
@@ -150,10 +150,76 @@ jobs:
           path: artifacts/Workspace-${{ matrix.rid }}.${{ matrix.archive }}
           if-no-files-found: error
 
+  cross-platform:
+    name: Publish cross-platform
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v6
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'global.json') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
+
+      # Portable, framework-dependent build: one package for Windows, Linux
+      # and macOS. It needs the .NET 11 desktop runtime on the target machine.
+      - name: Publish
+        run: >
+          dotnet publish src/Workspace.Desktop/Workspace.Desktop.csproj
+          --configuration Release
+          --self-contained false
+          --output artifacts/cross-platform
+          -p:UseAppHost=false
+
+      - name: Archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/stage
+          cp -R artifacts/cross-platform artifacts/stage/Workspace-cross-platform
+
+          # Avalonia ships native assets for mobile targets too. Keep only the
+          # desktop runtime folders so the portable package stays reasonable.
+          if [ -d artifacts/stage/Workspace-cross-platform/runtimes ]; then
+            find artifacts/stage/Workspace-cross-platform/runtimes \
+              -mindepth 1 -maxdepth 1 -type d \
+              ! -name win ! -name win-x64 ! -name win-arm64 \
+              ! -name osx ! -name osx-x64 ! -name osx-arm64 \
+              ! -name linux-x64 ! -name linux-arm64 \
+              ! -name linux-musl-x64 ! -name linux-musl-arm64 \
+              -exec rm -rf {} +
+          fi
+
+          printf 'Run with: dotnet Workspace.dll\nRequires the .NET 11 desktop runtime.\n' \
+            > artifacts/stage/Workspace-cross-platform/RUN.txt
+
+          tar -czf artifacts/Workspace-cross-platform.tar.gz \
+            -C artifacts/stage Workspace-cross-platform
+
+      - name: Upload package
+        uses: actions/upload-artifact@v7
+        with:
+          name: Workspace-cross-platform
+          path: artifacts/Workspace-cross-platform.tar.gz
+          if-no-files-found: error
+
   release:
     name: Publish GitHub release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [package]
+    needs: [package, cross-platform]
     runs-on: ubuntu-latest
     permissions:
       contents: write
