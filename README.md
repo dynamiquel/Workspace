@@ -71,19 +71,6 @@ and sync, with an editor-grade diff and merge view.
 dotnet run --project src/Workspace.Desktop
 ```
 
-### Publish
-
-`publish.sh` and `publish.ps1` produce a self-contained, single-file build in `artifacts/<rid>/`. No
-.NET install is needed to run it.
-
-```sh
-./publish.sh linux-x64      # or win-x64, osx-arm64
-```
-
-```powershell
-./publish.ps1 win-x64
-```
-
 ## Configuration
 
 Settings are edited in the app (Ctrl+,) and stored in `settings.json` in the app data folder:
